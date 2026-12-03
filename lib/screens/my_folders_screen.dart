@@ -12,6 +12,7 @@ import '../models/folder_summary.dart';
 import '../navigation/keep_drawer.dart';
 import '../services/crash_breadcrumbs.dart';
 import '../services/drift_note_folder_service.dart';
+import '../util/default_folder.dart';
 import '../services/logger_service.dart';
 import '../services/premium_service.dart';
 import '../widgets/pinpoint_popup_menu_button.dart';
@@ -332,8 +333,9 @@ class _FolderGridTile extends StatelessWidget {
     final l10n = AppL10n.of(context);
     final s = context.sketch;
     final f = summary;
+    final name = f.displayName(l10n);
     return FolderTile(
-      title: f.title,
+      title: name,
       subtitle: subtitle(l10n, f),
       pastel: f.color,
       noteColors: [for (final n in f.recent) n.color],
@@ -342,13 +344,13 @@ class _FolderGridTile extends StatelessWidget {
           ? null
           : () {
               PinpointHaptics.medium();
-              openFolder(context, f.id, f.title);
+              openFolder(context, f.id, name);
             },
       onLongPress: !interactive || reordering ? null : onLongPress,
       menu: !interactive || reordering
           ? null
           : PinpointPopupMenuButton<String>(
-              tooltip: l10n.flMenuLabel(f.title),
+              tooltip: l10n.flMenuLabel(name),
               icon: Icon(Icons.more_horiz_rounded, color: s.muted),
               onOpened: () => CrashBreadcrumbs.popupMenuOpened('folders.tile'),
               onCanceled: () =>
@@ -358,11 +360,11 @@ class _FolderGridTile extends StatelessWidget {
                     selected: value);
                 switch (value) {
                   case 'rename':
-                    FolderActions.rename(context, f.id, f.title);
+                    FolderActions.rename(context, f.id, name);
                   case 'colour':
                     FolderActions.changeColour(context, f.id, f.color);
                   case 'delete':
-                    FolderActions.delete(context, f.id, f.title);
+                    FolderActions.delete(context, f.id, name);
                 }
               },
               itemBuilder: (ctx) => [

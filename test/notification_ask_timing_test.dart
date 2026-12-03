@@ -188,6 +188,94 @@ void main() {
     });
   });
 
+  Future<({bool? shown, int nudges, RecordingAnalyticsFacade a})> turnOn(
+    WidgetTester tester, {
+    required bool switchNudgeOff,
+    required bool granted,
+  }) async {
+    SharedPreferences.setMockInitialValues({});
+    final a = RecordingAnalyticsFacade();
+    var nudges = 0;
+    bool? shown;
+    tester.view.physicalSize = const Size(390, 844) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(sketchApp(Builder(
+      builder: (context) => TextButton(
+        onPressed: () async {
+          shown = await NotificationPrompt.showIfNeeded(context,
+              countNotes: () async => 2,
+              analytics: a,
+              requestPermission: () async => granted,
+              scheduleNudge: (title, body) async => nudges++);
+        },
+        child: const Text('go'),
+      ),
+    )));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    if (switchNudgeOff) {
+      await tester.tap(find.byType(SketchToggle));
+      await tester.pump();
+    }
+    await tester.tap(find.text('Turn on notifications').last);
+    await tester.pumpAndSettle();
+    return (shown: shown, nudges: nudges, a: a);
+  }
+
+  testWidgets('turn on, nudge left on by default: the nudge is scheduled',
+      (tester) async {
+    final r = await turnOn(tester, switchNudgeOff: false, granted: true);
+    expect(r.shown, isTrue);
+    expect(r.nudges, 1);
+    expect(r.a.names, [
+      'notification_prompt_shown',
+      'nudge_scheduled',
+      'notification_permission_result',
+    ]);
+  });
+
+  testWidgets('turn on with the nudge switched off: no nudge', (tester) async {
+    final r = await turnOn(tester, switchNudgeOff: true, granted: true);
+    expect(r.nudges, 0);
+    expect(r.a.contains('nudge_scheduled'), isFalse);
+  });
+
+  testWidgets('permission refused: no nudge, even though it was on',
+      (tester) async {
+    final r = await turnOn(tester, switchNudgeOff: false, granted: false);
+    expect(r.nudges, 0);
+    expect(r.a.contains('nudge_scheduled'), isFalse);
+    expect(r.a.one('notification_permission_result').params,
+        {'granted': 'false', 'outcome': 'enabled'});
+  });
+
+  testWidgets('"Not now" with the nudge on: nothing scheduled',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final a = RecordingAnalyticsFacade();
+    var nudges = 0;
+    tester.view.physicalSize = const Size(390, 844) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(sketchApp(Builder(
+      builder: (context) => TextButton(
+        onPressed: () => NotificationPrompt.showIfNeeded(context,
+            countNotes: () async => 2,
+            analytics: a,
+            requestPermission: () async => true,
+            scheduleNudge: (title, body) async => nudges++),
+        child: const Text('go'),
+      ),
+    )));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Not Now'));
+    await tester.pumpAndSettle();
+    expect(nudges, 0);
+    expect(a.contains('nudge_scheduled'), isFalse);
+  });
+
   testWidgets('turn on with the nudge: the system answer and the nudge are '
       'reported', (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -211,8 +299,7 @@ void main() {
     )));
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(SketchToggle));
-    await tester.pump();
+    // The nudge switch is already on.
     await tester.tap(find.text('Turn on notifications').last);
     await tester.pumpAndSettle();
 

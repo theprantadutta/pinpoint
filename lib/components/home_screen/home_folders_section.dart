@@ -7,6 +7,7 @@ import '../../models/folder_summary.dart';
 import '../../navigation/keep_drawer.dart';
 import '../../screens/my_folders_screen.dart';
 import '../../services/drift_note_folder_service.dart';
+import '../../util/default_folder.dart';
 import '../../walkthrough/walkthrough_keys.dart';
 import '../shared/folder_actions.dart';
 
@@ -73,10 +74,11 @@ class _HomeFoldersSectionState extends State<HomeFoldersSection> {
                     final f = folders[i];
                     return Center(
                       child: SketchChip(
-                        label: l10n.homeFolderChip(f.title, f.noteCount),
+                        label: l10n.homeFolderChip(f.displayName(l10n), f.noteCount),
                         selected: f.id == selected!.id,
                         onTap: () => setState(() => _selectedId = f.id),
-                        onLongPress: () => openFolder(context, f.id, f.title),
+                        onLongPress: () =>
+                            openFolder(context, f.id, f.displayName(l10n)),
                       ),
                     );
                   },
@@ -119,7 +121,7 @@ class _Preview extends StatelessWidget {
       duration: SketchMotion.of(context, SketchMotion.base),
       child: FolderPreviewCard(
         key: ValueKey(summary.id),
-        title: summary.title,
+        title: summary.displayName(l10n),
         countLabel: l10n.folderNoteCount(summary.noteCount),
         backPastel: summary.color,
         frontPastel: front,
@@ -131,7 +133,8 @@ class _Preview extends StatelessWidget {
               color: n.color,
             ),
         ],
-        onTap: () => openFolder(context, summary.id, summary.title),
+        onTap: () =>
+            openFolder(context, summary.id, summary.displayName(l10n)),
       ),
     );
   }

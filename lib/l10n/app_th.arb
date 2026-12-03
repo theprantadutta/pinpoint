@@ -1130,12 +1130,17 @@
   "localOnlyBannerTitle": "{count, plural, other{มี {count} โน้ตที่อยู่บนโทรศัพท์นี้เท่านั้น}}",
   "localOnlyBannerBody": "แพ็กเกจฟรีสำรองโน้ตได้ 50 รายการ ส่วนที่เกินยังปลอดภัยอยู่บนโทรศัพท์นี้ และจะสำรองเมื่อมีที่ว่าง",
   "localOnlyDismiss": "ปิด",
-  "notifPromptNudge": "เตือนฉันหนึ่งครั้งในอีกสองสามวัน",
+  "notifPromptNudge": "และแจ้งเตือนชวนกลับมา 1 ครั้งในอีก 2 วัน",
   "nudgeTitle": "มีอะไรจะเพิ่มไหม",
   "nudgeBody": "โน้ตของคุณรออยู่ใน Pinpoint",
   "authContinueWithoutAccount": "ดำเนินการต่อโดยไม่มีบัญชี",
   "authGuestHint": "โน้ตของคุณจะอยู่ในโทรศัพท์เครื่องนี้จนกว่าคุณจะลงชื่อเข้าใช้",
   "obConsentLine": "เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ{terms}และ{privacy}",
   "obConsentTerms": "ข้อกำหนด",
-  "obConsentPrivacy": "นโยบายความเป็นส่วนตัว"
+  "obConsentPrivacy": "นโยบายความเป็นส่วนตัว",
+  "widgetOfferTitle": "เพิ่ม Pinpoint ไว้ที่[[หน้าจอหลัก]]",
+  "widgetOfferBody": "แตะครั้งเดียวจากหน้าจอหลักเพื่อสร้างโน้ต รายการตรวจสอบ หรือโน้ตเสียงใหม่ วิดเจ็ตจะไม่แสดงโน้ตของคุณ",
+  "widgetOfferAdd": "เพิ่มวิดเจ็ต",
+  "edMenuReminder": "ตั้งการเตือน",
+  "folderDefaultName": "โน้ต"
 }

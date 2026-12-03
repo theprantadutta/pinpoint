@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -17,6 +19,20 @@ class WalkthroughService {
 
   TutorialCoachMark? _tutorialCoachMark;
   bool _isShowing = false;
+  Completer<void>? _dismissed;
+
+  /// Completes once the tour on screen is finished, skipped or dismissed
+  /// (at once if none is showing). `show()` returns as soon as the overlay is
+  /// up, so a caller that must not draw over the tour (the after-save
+  /// prompts) waits on this instead.
+  Future<void> whenDismissed() => _dismissed?.future ?? Future.value();
+
+  void _markDismissed() {
+    _isShowing = false;
+    final d = _dismissed;
+    _dismissed = null;
+    if (d != null && !d.isCompleted) d.complete();
+  }
 
   /// Check if walkthrough has been completed
   Future<bool> hasCompletedWalkthrough() async {
@@ -120,6 +136,7 @@ class WalkthroughService {
         '[Walkthrough] Starting with ${validTargets.length} targets: ${validTargets.map((t) => t.identify).join(", ")}');
 
     _isShowing = true;
+    _dismissed = Completer<void>();
 
     final sketch = context.sketch;
     final skipLabel = AppL10n.of(context).obSkip;
@@ -152,12 +169,12 @@ class WalkthroughService {
       focusAnimationDuration: const Duration(milliseconds: 300),
       pulseAnimationDuration: const Duration(milliseconds: 500),
       onFinish: () {
-        _isShowing = false;
+        _markDismissed();
         markWalkthroughCompleted();
         debugPrint('[Walkthrough] Finished - all steps completed');
       },
       onSkip: () {
-        _isShowing = false;
+        _markDismissed();
         markWalkthroughCompleted();
         debugPrint('[Walkthrough] Skipped by user');
         return true; // Return true to allow skip
@@ -177,7 +194,7 @@ class WalkthroughService {
   void dismiss() {
     if (_isShowing && _tutorialCoachMark != null) {
       _tutorialCoachMark!.finish();
-      _isShowing = false;
+      _markDismissed();
       debugPrint('[Walkthrough] Dismissed programmatically');
     }
   }

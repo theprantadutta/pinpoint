@@ -198,6 +198,32 @@ void main() {
     await close(tester);
   });
 
+  // Reminders used to be reachable only from the start-as row of a blank
+  // note (or a long press on New note); once a note had text, there was no
+  // way to one from the editor.
+  for (final type in ['Title Content', 'Todo List']) {
+    testWidgets('the ⋯ menu offers a reminder on a $type note that has text',
+        (tester) async {
+      await open(tester, type);
+      await tester.enterText(find.byType(TextField).first, 'Groceries');
+      await tester.pump();
+
+      await tester.tap(find.byIcon(Icons.more_horiz_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Set a reminder'), findsOneWidget);
+
+      await close(tester);
+    });
+  }
+
+  testWidgets('voice notes have no reminder item', (tester) async {
+    await open(tester, 'Record Audio');
+    await tester.tap(find.byIcon(Icons.more_horiz_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Set a reminder'), findsNothing);
+    await close(tester);
+  });
+
   testWidgets('other note types do not show the start-as row', (tester) async {
     await open(tester, 'Todo List');
     expect(find.text('Or start a'), findsNothing);

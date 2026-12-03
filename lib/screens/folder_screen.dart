@@ -15,6 +15,7 @@ import '../navigation/new_note.dart';
 import '../services/crash_breadcrumbs.dart';
 import '../services/drift_note_folder_service.dart';
 import '../services/filter_service.dart';
+import '../util/default_folder.dart';
 import '../util/folder_palette.dart';
 import '../util/note_query.dart';
 import '../widgets/pinpoint_popup_menu_button.dart';
@@ -121,7 +122,7 @@ class _FolderScreenState extends State<FolderScreen> {
           final summary = folderSnap.data
               ?.where((f) => f.id == widget.folderId)
               .firstOrNull;
-          final title = summary?.title ?? widget.folderTitle;
+          final title = summary?.displayName(l10n) ?? widget.folderTitle;
 
           return StreamBuilder<List<NoteWithDetails>>(
             stream: _notesFor(_searchQuery),

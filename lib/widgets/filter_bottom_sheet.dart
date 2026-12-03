@@ -12,6 +12,7 @@ import '../services/drift_note_folder_service.dart';
 import '../services/drift_note_service.dart';
 import '../services/filter_service.dart';
 import '../util/folder_palette.dart';
+import '../util/default_folder.dart';
 import '../util/note_query.dart';
 
 /// The Sketchbook Filters sheet: sort, note type, folders, pinned-only and
@@ -167,7 +168,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                         children: [
                           for (final f in folders)
                             SketchChip(
-                              label: f.title,
+                              label: f.displayName(l10n),
                               selected: _draft.folderIds.contains(f.id),
                               pastel: f.color,
                               padding: SketchChip.filterPadding,

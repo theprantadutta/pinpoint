@@ -8,6 +8,10 @@ import 'package:pinpoint/generated/l10n/app_localizations.dart';
 import '../../components/onboarding/whats_new_sheet.dart';
 import '../../components/shared/app_update_prompt.dart';
 import '../../components/shared/notification_prompt.dart';
+import '../../components/shared/widget_offer.dart';
+import '../../service_locators/init_service_locators.dart';
+import '../../services/analytics/analytics_facade.dart';
+import '../../services/analytics/app_return_event.dart';
 import '../../design_system/design_system.dart';
 import '../../screens/settings_screen.dart';
 import '../../services/update/app_release_service.dart';
@@ -48,15 +52,16 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
   bool _introsFinished = false;
   bool _followingUp = false;
   GoRouterDelegate? _routerDelegate;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
     CaptureInbox.pending.addListener(_openCapture);
     unawaited(ComeBackNudge.cancelIfReturned());
-    unawaited(SharedPreferences.getInstance()
-        .then((prefs) => AppReviewService.recordFirstUse(prefs))
-        .catchError((Object _) => DateTime.now()));
+    // Records first use (for the review prompt) and reports app_return.
+    _reportReturn();
+    _lifecycle = AppLifecycleListener(onResume: _reportReturn);
     NoteSavedMoment.pending.addListener(_maybeFollowUp);
     NoteSavedMoment.editorClosed.addListener(_maybeFollowUp);
     WidgetsBinding.instance.addPostFrameCallback((_) => _runIntros());
@@ -74,8 +79,22 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
     }
   }
 
+  /// On every start and every return to the foreground: a new day bucket
+  /// since first use is reported once (see [AppReturnEvent]).
+  void _reportReturn() {
+    unawaited(SharedPreferences.getInstance()
+        .then((prefs) => AppReturnEvent.reportIfDue(
+            prefs, getIt<AnalyticsFacade>(),
+            now: DateTime.now()))
+        .catchError((Object e) {
+      debugPrint('⚠️ app_return not reported: $e');
+      return null;
+    }));
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     CaptureInbox.pending.removeListener(_openCapture);
     NoteSavedMoment.pending.removeListener(_maybeFollowUp);
     NoteSavedMoment.editorClosed.removeListener(_maybeFollowUp);
@@ -92,11 +111,14 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
 
   /// After a success: a new note saved in the full-screen editor, and the
   /// shell is the current route again. Runs once per moment, never during
-  /// the intros, and at most one prompt per moment: the notification ask if
-  /// it is due (see [NotificationPrompt] for the rule), otherwise the review
-  /// prompt if that is due (see [AppReviewService]).
+  /// the intros, and at most one prompt per moment, first due wins: the
+  /// home-screen widget offer after the first note (see [WidgetOffer]), the
+  /// notification ask from the second (see [NotificationPrompt]), then the
+  /// review prompt (see [AppReviewService]).
   void _maybeFollowUp() {
     if (!_introsFinished || _followingUp || !mounted) return;
+    // A replayed tour (Settings) is not part of the intro chain.
+    if (WalkthroughService().isShowing) return;
     if (!NoteSavedMoment.pending.value) return;
     if (!(ModalRoute.isCurrentOf(context) ?? false)) return;
     unawaited(_followUp());
@@ -114,6 +136,7 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
         NoteSavedMoment.noteCreated();
         return;
       }
+      if (await WidgetOffer.showIfNeeded(context) || !mounted) return;
       final asked = await NotificationPrompt.showIfNeeded(context);
       if (!asked && mounted) await AppReviewService().maybeRequestReview();
     } finally {
@@ -153,6 +176,10 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
     }
     if (!mounted) return;
     await WalkthroughService().showWalkthroughIfNeeded(context);
+    // The tour's overlay returns at once; nothing else may open over it
+    // (the widget offer did, on the A24).
+    await WalkthroughService().whenDismissed();
+    if (!mounted) return;
     _introsFinished = true;
     _openCapture();
     _maybeFollowUp();

@@ -2,6 +2,8 @@ package com.pranta.pinpoint
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -21,6 +23,7 @@ class MainActivity: FlutterFragmentActivity() {
     private companion object {
         const val OCR_CHANNEL = "com.pranta.pinpoint/ocr"
         const val CAPTURE_CHANNEL = "com.pranta.pinpoint/capture"
+        const val WIDGET_CHANNEL = "com.pranta.pinpoint/widget"
 
         // The extra the quick_actions plugin reads the shortcut type from.
         const val SHORTCUT_EXTRA = "some unique action key"
@@ -101,6 +104,15 @@ class MainActivity: FlutterFragmentActivity() {
                 }
                 result.success(null)
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, WIDGET_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "isPinSupported" -> result.success(canPinWidget())
+                    "widgetCount" -> result.success(quickCaptureWidgetCount())
+                    "requestPin" -> result.success(requestPinWidget())
+                    else -> result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, OCR_CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -115,6 +127,35 @@ class MainActivity: FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    // The quick-capture widget offer (WidgetOffer in Dart). Pinning from inside
+    // the app needs Android 8 and a launcher that supports it; anything that
+    // throws reads as "cannot pin", never as an error.
+    private fun canPinWidget(): Boolean = try {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            AppWidgetManager.getInstance(this).isRequestPinAppWidgetSupported
+    } catch (e: Exception) {
+        false
+    }
+
+    private fun quickCaptureWidgetCount(): Int = try {
+        AppWidgetManager.getInstance(this)
+            .getAppWidgetIds(ComponentName(this, QuickCaptureWidget::class.java))
+            .size
+    } catch (e: Exception) {
+        0
+    }
+
+    private fun requestPinWidget(): Boolean {
+        if (!canPinWidget()) return false
+        return try {
+            AppWidgetManager.getInstance(this).requestPinAppWidget(
+                ComponentName(this, QuickCaptureWidget::class.java), null, null
+            )
+        } catch (e: Exception) {
+            false
+        }
     }
 
     // On-device OCR via Google ML Kit (Latin script). Replaces the

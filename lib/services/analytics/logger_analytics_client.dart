@@ -268,6 +268,23 @@ class LoggerAnalyticsClient implements AnalyticsClient {
   Future<void> trackNudgeScheduled() async => _log('nudge_scheduled');
 
   @override
+  Future<void> trackWidgetOfferShown() async => _log('widget_offer_shown');
+
+  @override
+  Future<void> trackWidgetOfferResult({required String outcome}) async =>
+      _log('widget_offer_result', {'outcome': outcome});
+
+  @override
+  Future<void> trackSecondNoteCreated(
+          {required String hoursSinceFirstBucket}) async =>
+      _log('second_note_created',
+          {'hours_since_first_bucket': hoursSinceFirstBucket});
+
+  @override
+  Future<void> trackAppReturn({required String dayBucket}) async =>
+      _log('app_return', {'day_bucket': dayBucket});
+
+  @override
   Future<void> trackRestorePurchaseInitiated() async =>
       _log('restore_purchase_initiated');
 

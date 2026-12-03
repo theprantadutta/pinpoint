@@ -450,6 +450,34 @@ class AnalyticsFacade implements AnalyticsClient {
     _trackFirebase((c) => c.trackNudgeScheduled());
   }
 
+  // Early retention
+  @override
+  Future<void> trackWidgetOfferShown() async {
+    unawaited(_logger?.trackWidgetOfferShown());
+    _trackFirebase((c) => c.trackWidgetOfferShown());
+  }
+
+  @override
+  Future<void> trackWidgetOfferResult({required String outcome}) async {
+    unawaited(_logger?.trackWidgetOfferResult(outcome: outcome));
+    _trackFirebase((c) => c.trackWidgetOfferResult(outcome: outcome));
+  }
+
+  @override
+  Future<void> trackSecondNoteCreated(
+      {required String hoursSinceFirstBucket}) async {
+    unawaited(_logger?.trackSecondNoteCreated(
+        hoursSinceFirstBucket: hoursSinceFirstBucket));
+    _trackFirebase((c) => c.trackSecondNoteCreated(
+        hoursSinceFirstBucket: hoursSinceFirstBucket));
+  }
+
+  @override
+  Future<void> trackAppReturn({required String dayBucket}) async {
+    unawaited(_logger?.trackAppReturn(dayBucket: dayBucket));
+    _trackFirebase((c) => c.trackAppReturn(dayBucket: dayBucket));
+  }
+
   // Subscription
   @override
   Future<void> trackRestorePurchaseInitiated() async {

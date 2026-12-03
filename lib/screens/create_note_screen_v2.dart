@@ -45,6 +45,7 @@ import '../services/premium_service.dart';
 import '../services/ocr_service.dart';
 import '../services/note_attachments/note_attachment_service.dart';
 import '../sync/held_back_notes.dart';
+import '../util/default_folder.dart';
 import '../util/folder_palette.dart';
 import '../util/show_a_toast.dart';
 import '../util/utf16.dart';
@@ -377,6 +378,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
             NoteFolderDto(
               id: folders.first.noteFolderId,
               title: folders.first.noteFolderTitle,
+              uuid: folders.first.uuid,
             )
           ];
         });
@@ -403,7 +405,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
 
       // Set folders
       selectedFolders = existingNote.folders
-          .map((f) => NoteFolderDto(id: f.id, title: f.title))
+          .map((f) => NoteFolderDto(id: f.id, title: f.title, uuid: f.uuid))
           .toList();
 
       // Load type-specific content based on note type
@@ -1514,6 +1516,11 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
         icon: _isArchived ? Icons.unarchive_outlined : Icons.archive_outlined,
         label: _isArchived ? l10n.edUnarchive : l10n.edArchive,
       ),
+      if (_isText || _isTodo)
+        EditorMenuEntry(
+            value: 'reminder',
+            icon: Icons.alarm_add_rounded,
+            label: l10n.edMenuReminder),
       EditorMenuEntry(
           value: 'color', icon: Icons.palette_outlined, label: l10n.edColor),
       if (_isText || _isTodo)
@@ -1579,6 +1586,9 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
         break;
       case 'archive':
         await _toggleArchive();
+        break;
+      case 'reminder':
+        _openNewReminder();
         break;
       case 'color':
         await _pickColor();
@@ -1652,6 +1662,27 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
         noticeType: 'Record Audio',
         autoStartRecording: true,
       ),
+    );
+  }
+
+  /// Opens the reminder editor on top of this note (the ⋯ menu's "Set a
+  /// reminder"), saving first, like the microphone does for a voice note.
+  ///
+  /// Reminders are their own notes in Pinpoint, so this starts a new one
+  /// rather than attaching to this note. Nothing is copied over on purpose:
+  /// a reminder's title and text are stored readable on the server so it
+  /// can send the push (the reminder editor says so), and this note's text
+  /// is end-to-end encrypted. The person types what the reminder should say.
+  void _openNewReminder() {
+    if (_shouldSave()) {
+      _autoSaveTimer?.cancel();
+      unawaited(_saveNote().catchError((Object e) {
+        debugPrint('⚠️ [CreateNoteV2] Save before reminder failed: $e');
+      }));
+    }
+    context.push(
+      CreateNoteScreenV2.kRouteName,
+      extra: const CreateNoteScreenArguments(noticeType: NewNote.reminder),
     );
   }
 
@@ -1955,7 +1986,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
               label: l10n.edInfoFolder,
               value: selectedFolders.isEmpty
                   ? l10n.edInfoNone
-                  : selectedFolders.map((f) => f.title).join(', '),
+                  : selectedFolders.map((f) => f.displayName(l10n)).join(', '),
             ),
           ],
         ),
