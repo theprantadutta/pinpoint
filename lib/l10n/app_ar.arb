@@ -1130,12 +1130,16 @@
   "localOnlyBannerTitle": "{count, plural, =0{لا توجد ملاحظات على هذا الهاتف فقط} =1{ملاحظة واحدة على هذا الهاتف فقط} =2{ملاحظتان على هذا الهاتف فقط} few{{count} ملاحظات على هذا الهاتف فقط} many{{count} ملاحظة على هذا الهاتف فقط} other{{count} ملاحظة على هذا الهاتف فقط}}",
   "localOnlyBannerBody": "تحفظ الخطة المجانية 50 ملاحظة. ما يزيد على ذلك يبقى آمنًا على هذا الهاتف ويُحفظ عند توفر مساحة.",
   "localOnlyDismiss": "إغلاق",
-  "notifPromptNudge": "ذكّرني مرة واحدة بعد يومين",
+  "notifPromptNudge": "ومعها تنبيه واحد للعودة بعد يومين",
   "nudgeTitle": "هل لديك ما تضيفه؟",
   "nudgeBody": "ملاحظاتك بانتظارك في Pinpoint.",
   "authContinueWithoutAccount": "المتابعة بدون حساب",
   "authGuestHint": "تبقى ملاحظاتك على هذا الهاتف حتى تسجّل الدخول.",
   "obConsentLine": "بالمتابعة، فإنك توافق على {terms} و{privacy}",
   "obConsentTerms": "الشروط",
-  "obConsentPrivacy": "سياسة الخصوصية"
+  "obConsentPrivacy": "سياسة الخصوصية",
+  "widgetOfferTitle": "أضِف Pinpoint إلى [[الشاشة الرئيسية]]",
+  "widgetOfferBody": "لمسة واحدة من الشاشة الرئيسية لملاحظة أو قائمة مهام أو ملاحظة صوتية جديدة. لا تعرض الأداة ملاحظاتك أبدًا.",
+  "widgetOfferAdd": "إضافة الأداة",
+  "edMenuReminder": "ضبط تذكير"
 }

@@ -55,11 +55,28 @@ after a saved note.
 | `notification_permission_result` | `outcome`: `enabled` \| `not_now` \| `dismissed`; `granted`: `true` \| `false` | The sheet closes. `dismissed` is a drag or a tap outside, `not_now` the button. `granted` is the system dialog's answer, `false` when it was not shown. **Changed:** before this release `granted` meant "tapped Turn on" and there was no `outcome`. |
 | `reminder_permission_requested` | `granted`: `true` \| `false` | Picking a reminder time found notifications off and asked the system. Not sent when notifications are already on. |
 | `review_prompt_requested` | `notes_bucket`: `5-9` \| `10-24` \| `25+` | The review gate passed (5+ notes, 3+ days since first use, 90 days since the last request) and `requestReview()` was called. The OS may still show nothing. |
-| `nudge_scheduled` | none | The opt-in come-back nudge (one local notification two days later, 10:00) was scheduled from the notification sheet. |
+| `nudge_scheduled` | none | The come-back nudge (one local notification two days later, 10:00, no note content) was scheduled from the notification sheet. Its switch is **on by default** since Dec 2026 (before: off, opt-in); it is still scheduled only after "Turn on" and only if the system grants permission. |
 
 Useful funnels: `first_note_created` → `notification_prompt_shown` →
 `notification_permission_result{outcome=enabled, granted=true}` →
 `nudge_scheduled`. Compare D1 and D7 retention before and after this release.
+
+## Early retention
+
+Added Dec 2026, to get new people to a second note and back on day 3. Accounts with 2+ notes
+keep 13.8% at D30 against 1.4% with none, so the second note is the habit line.
+
+| Event | Parameters | When |
+| --- | --- | --- |
+| `widget_offer_shown` | none | The one-time "Add Pinpoint to your home screen" sheet opened: back on home right after the **first** note was saved, on Android with a launcher that can pin widgets, for someone without the widget. Never shown twice (`widget_offer_done` in prefs). Code: `lib/components/shared/widget_offer.dart`. |
+| `widget_offer_result` | `outcome`: `added` \| `dismissed` \| `unsupported` | How the offer ended. `added`: a new quick-capture widget is on the home screen after the launcher's dialog closed (widget count went up). `dismissed`: "Not now", a drag or tap outside, or the launcher dialog closed without adding. `unsupported`: the first note was saved where pinning is impossible (Android < 8, a launcher without pinning, iOS, or the launcher refused the request); sent once, with no `widget_offer_shown` before it unless the launcher refused after "Add". |
+| `second_note_created` | `hours_since_first_bucket`: `0-1` \| `1-24` \| `24-48` \| `48+` | The second new note after onboarding. Same cohort as `first_note_created` (armed by onboarding, reported once); the bucket is the time since the first note. |
+| `app_return` | `day_bucket`: `d1` \| `d2-3` \| `d4-7` \| `d8-30` | The first app open (cold start or back to the foreground on the home shell) in each window of calendar days since first use; at most once per bucket, none on day 0 or after day 30. First use is `review_first_use_ms` (set when the home shell first starts, kept across sign-out), so installs from before 4.4.0 count from their first 4.4.x start. Code: `lib/services/analytics/app_return_event.dart`. |
+
+One prompt per note-saved moment, first due wins: first note → widget offer; second note on →
+notification sheet; 5+ notes → review prompt. Funnels: `first_note_created` →
+`widget_offer_shown` → `widget_offer_result{outcome=added}` → `second_note_created` →
+`app_return{day_bucket=d2-3}`.
 
 ## Sync
 
@@ -109,3 +126,11 @@ parameters can be used in reports and explorations. Data exists only from that d
 | First run flow | User | `first_run_flow` |
 
 A new parameter needs its own dimension here before it shows up in reports.
+
+**Not registered yet (Dec 2026, early retention):** `widget_offer_result` reuses `outcome`
+(already registered as *Prompt outcome*), but these two need new event-scoped dimensions:
+
+| Dimension | Scope | Parameter / property |
+| --- | --- | --- |
+| Hours since first note | Event | `hours_since_first_bucket` |
+| Return day bucket | Event | `day_bucket` |

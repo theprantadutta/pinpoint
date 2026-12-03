@@ -1130,12 +1130,16 @@
   "localOnlyBannerTitle": "{count, plural, =1{1 nota está solo en este teléfono} other{{count} notas están solo en este teléfono}}",
   "localOnlyBannerBody": "El plan gratuito guarda 50 notas. Lo que pase de ahí sigue a salvo en este teléfono y se guarda cuando haya espacio.",
   "localOnlyDismiss": "Descartar",
-  "notifPromptNudge": "Recuérdamelo una vez en un par de días",
+  "notifPromptNudge": "Y un aviso para volver dentro de 2 días",
   "nudgeTitle": "¿Algo que añadir?",
   "nudgeBody": "Tus notas te esperan en Pinpoint.",
   "authContinueWithoutAccount": "Continuar sin cuenta",
   "authGuestHint": "Tus notas se quedan en este teléfono hasta que inicies sesión.",
   "obConsentLine": "Al continuar, aceptas los {terms} y la {privacy}",
   "obConsentTerms": "Términos",
-  "obConsentPrivacy": "Política de privacidad"
+  "obConsentPrivacy": "Política de privacidad",
+  "widgetOfferTitle": "Añade Pinpoint a tu [[pantalla de inicio]]",
+  "widgetOfferBody": "Un toque desde tu pantalla de inicio para una nota, lista o nota de voz nueva. El widget nunca muestra tus notas.",
+  "widgetOfferAdd": "Añadir widget",
+  "edMenuReminder": "Crear recordatorio"
 }

@@ -227,6 +227,24 @@ abstract class AnalyticsClient {
   /// The opt-in come-back nudge was scheduled.
   Future<void> trackNudgeScheduled();
 
+  // Early retention (docs/analytics-events.md, "Early retention").
+  // Closed-set values only, never content.
+
+  /// The one-time "Add Pinpoint to your home screen" sheet opened.
+  Future<void> trackWidgetOfferShown();
+
+  /// How the widget offer ended. [outcome]: 'added' | 'dismissed' |
+  /// 'unsupported' (the launcher cannot pin a widget from the app).
+  Future<void> trackWidgetOfferResult({required String outcome});
+
+  /// The second note after onboarding. [hoursSinceFirstBucket]:
+  /// '0-1' | '1-24' | '24-48' | '48+' (see `hoursSinceFirstBucket`).
+  Future<void> trackSecondNoteCreated({required String hoursSinceFirstBucket});
+
+  /// The first app open in a day bucket since first use. [dayBucket]:
+  /// 'd1' | 'd2-3' | 'd4-7' | 'd8-30' (see `appReturnDayBucket`).
+  Future<void> trackAppReturn({required String dayBucket});
+
   // Subscription
   Future<void> trackRestorePurchaseInitiated();
 

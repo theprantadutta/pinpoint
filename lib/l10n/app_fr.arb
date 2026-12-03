@@ -1130,12 +1130,16 @@
   "localOnlyBannerTitle": "{count, plural, =1{1 note est uniquement sur ce téléphone} other{{count} notes sont uniquement sur ce téléphone}}",
   "localOnlyBannerBody": "Le forfait gratuit sauvegarde 50 notes. Au-delà, elles restent en sécurité sur ce téléphone et sont sauvegardées dès qu'il y a de la place.",
   "localOnlyDismiss": "Ignorer",
-  "notifPromptNudge": "Me le rappeler une fois dans quelques jours",
+  "notifPromptNudge": "Et une notification pour revenir dans 2 jours",
   "nudgeTitle": "Quelque chose à ajouter ?",
   "nudgeBody": "Vos notes vous attendent dans Pinpoint.",
   "authContinueWithoutAccount": "Continuer sans compte",
   "authGuestHint": "Vos notes restent sur ce téléphone jusqu’à votre connexion.",
   "obConsentLine": "En continuant, vous acceptez les {terms} et la {privacy}",
   "obConsentTerms": "Conditions",
-  "obConsentPrivacy": "Politique de confidentialité"
+  "obConsentPrivacy": "Politique de confidentialité",
+  "widgetOfferTitle": "Ajoutez Pinpoint à votre [[écran d’accueil]]",
+  "widgetOfferBody": "Un appui depuis l’écran d’accueil pour une nouvelle note, liste ou note vocale. Le widget n’affiche jamais vos notes.",
+  "widgetOfferAdd": "Ajouter le widget",
+  "edMenuReminder": "Créer un rappel"
 }

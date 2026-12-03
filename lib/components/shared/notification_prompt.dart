@@ -35,7 +35,13 @@ import '../../util/localized_dates.dart';
 ///
 /// It shows what the user would actually get — a reminder arriving — rather
 /// than asking in the abstract, and says plainly that reminders are the only
-/// thing Pinpoint notifies about.
+/// thing Pinpoint notifies about, plus the one come-back nudge right under it.
+///
+/// **The nudge** ([ComeBackNudge]) is on by default since Dec 2026: when it was
+/// opt-in, one person a week turned it on. It stays in plain sight with its
+/// own switch, says what it is ("Plus one nudge to come back in 2 days"), is
+/// scheduled only after "Turn on" and only if the system grants permission,
+/// and carries no note content.
 class NotificationPrompt {
   NotificationPrompt._();
 
@@ -136,7 +142,7 @@ class NotificationPrompt {
           attempt: reask ? 'reask' : 'first', trigger: 'note_saved');
 
       final l10n = AppL10n.of(context);
-      var nudge = false;
+      var nudge = NotificationPromptSheet.nudgeDefault;
       // Dismissible: a drag or a tap outside is "not now" (null).
       final enable = await showSketchSheet<bool>(
         context: context,
@@ -203,8 +209,12 @@ class NotificationPrompt {
 class NotificationPromptSheet extends StatefulWidget {
   const NotificationPromptSheet({super.key, this.onNudgeChanged});
 
-  /// Reports the opt-in for the one-time nudge, which starts off.
+  /// Reports changes to the one-time nudge switch, which starts at
+  /// [nudgeDefault].
   final ValueChanged<bool>? onNudgeChanged;
+
+  /// The nudge switch starts on; it is only acted on after "Turn on".
+  static const bool nudgeDefault = true;
 
   @override
   State<NotificationPromptSheet> createState() =>
@@ -212,7 +222,7 @@ class NotificationPromptSheet extends StatefulWidget {
 }
 
 class _NotificationPromptSheetState extends State<NotificationPromptSheet> {
-  bool _nudge = false;
+  bool _nudge = NotificationPromptSheet.nudgeDefault;
 
   @override
   Widget build(BuildContext context) {

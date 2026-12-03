@@ -1130,12 +1130,16 @@
   "localOnlyBannerTitle": "{count, plural, =1{১টি নোট শুধু এই ফোনে আছে} other{{count}টি নোট শুধু এই ফোনে আছে}}",
   "localOnlyBannerBody": "ফ্রি প্ল্যানে ৫০টি নোট ব্যাকআপ হয়। এর বেশি যা আছে তা এই ফোনে নিরাপদে থাকে, জায়গা হলে ব্যাকআপ হয়।",
   "localOnlyDismiss": "বন্ধ করুন",
-  "notifPromptNudge": "কয়েক দিন পরে একবার মনে করিয়ে দিন",
+  "notifPromptNudge": "সঙ্গে দুই দিন পরে ফিরে আসার একটি নোটিফিকেশন",
   "nudgeTitle": "কিছু যোগ করবেন?",
   "nudgeBody": "আপনার নোটগুলো Pinpoint-এ অপেক্ষা করছে।",
   "authContinueWithoutAccount": "অ্যাকাউন্ট ছাড়াই চালিয়ে যান",
   "authGuestHint": "সাইন ইন না করা পর্যন্ত আপনার নোট এই ফোনেই থাকবে।",
   "obConsentLine": "চালিয়ে গেলে আপনি {terms} ও {privacy} মেনে নিচ্ছেন",
   "obConsentTerms": "শর্তাবলি",
-  "obConsentPrivacy": "গোপনীয়তা নীতি"
+  "obConsentPrivacy": "গোপনীয়তা নীতি",
+  "widgetOfferTitle": "Pinpoint আপনার [[হোম স্ক্রিনে]] যোগ করুন",
+  "widgetOfferBody": "হোম স্ক্রিন থেকে এক ট্যাপে নতুন নোট, চেকলিস্ট বা ভয়েস নোট। উইজেট কখনো আপনার নোট দেখায় না।",
+  "widgetOfferAdd": "উইজেট যোগ করুন",
+  "edMenuReminder": "রিমাইন্ডার সেট করুন"
 }

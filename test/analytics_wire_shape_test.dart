@@ -55,6 +55,12 @@ void main() {
     'review_prompt_requested': (c) =>
         c.trackReviewPromptRequested(notesBucket: '5-9'),
     'nudge_scheduled': (c) => c.trackNudgeScheduled(),
+    // Early retention
+    'widget_offer_shown': (c) => c.trackWidgetOfferShown(),
+    'widget_offer_result': (c) => c.trackWidgetOfferResult(outcome: 'added'),
+    'second_note_created': (c) =>
+        c.trackSecondNoteCreated(hoursSinceFirstBucket: '1-24'),
+    'app_return': (c) => c.trackAppReturn(dayBucket: 'd2-3'),
   };
 
   test('the recording fake emits exactly what LoggerAnalyticsClient emits',
@@ -110,6 +116,8 @@ void main() {
       'granted',
       'outcome',
       'notes_bucket',
+      'hours_since_first_bucket',
+      'day_bucket',
     ]) {
       expect(source, contains("'$key'"));
       expect(logger, contains("'$key'"));

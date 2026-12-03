@@ -310,6 +310,27 @@ class FirebaseAnalyticsClient implements AnalyticsClient {
       _analytics.logEvent(name: 'nudge_scheduled');
 
   @override
+  Future<void> trackWidgetOfferShown() =>
+      _analytics.logEvent(name: 'widget_offer_shown');
+
+  @override
+  Future<void> trackWidgetOfferResult({required String outcome}) =>
+      _analytics.logEvent(
+          name: 'widget_offer_result', parameters: {'outcome': outcome});
+
+  @override
+  Future<void> trackSecondNoteCreated(
+          {required String hoursSinceFirstBucket}) =>
+      _analytics.logEvent(
+          name: 'second_note_created',
+          parameters: {'hours_since_first_bucket': hoursSinceFirstBucket});
+
+  @override
+  Future<void> trackAppReturn({required String dayBucket}) =>
+      _analytics.logEvent(
+          name: 'app_return', parameters: {'day_bucket': dayBucket});
+
+  @override
   Future<void> trackRestorePurchaseInitiated() =>
       _analytics.logEvent(name: 'restore_purchase_initiated');
 

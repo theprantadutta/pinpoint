@@ -5347,9 +5347,9 @@
   "@localOnlyDismiss": {
     "description": "Spoken label of the × button that hides the 'notes are only on this phone' banner on the home screen."
   },
-  "notifPromptNudge": "Nudge me once in a couple of days",
+  "notifPromptNudge": "Plus one nudge to come back in 2 days",
   "@notifPromptNudge": {
-    "description": "Optional switch on the one-time notifications sheet. Off by default. When on, the app sends a single notification about two days later to bring the person back."
+    "description": "Switch on the one-time notifications sheet, on by default and easy to turn off. When on, besides the reminders the user sets, the app sends a single notification two days later inviting them back. It never mentions note content. Avoid the word used for 'Reminder' (the app feature) if your language allows."
   },
   "nudgeTitle": "Anything to add?",
   "@nudgeTitle": {
@@ -5382,5 +5382,21 @@
   "obConsentPrivacy": "Privacy Policy",
   "@obConsentPrivacy": {
     "description": "Link label inside obConsentLine on the first onboarding screen; tapping it opens the Privacy Policy. Written to fit the sentence."
+  },
+  "widgetOfferTitle": "Add Pinpoint to your [[home screen]]",
+  "@widgetOfferTitle": {
+    "description": "Title of a one-time sheet shown after the user's first note, offering to put the Pinpoint quick-capture widget on the Android home screen. The part in [[double brackets]] gets a yellow marker highlight: keep the brackets around the most important word(s) of your translation. 'Pinpoint' is the app name: do not translate it."
+  },
+  "widgetOfferBody": "One tap from your home screen to a new note, checklist or voice note. The widget never shows your notes.",
+  "@widgetOfferBody": {
+    "description": "Body of the home screen widget offer sheet, under its title. The widget has three buttons (new note, checklist, voice note) and shows no note text."
+  },
+  "widgetOfferAdd": "Add widget",
+  "@widgetOfferAdd": {
+    "description": "Main button on the home screen widget offer sheet. Opens the system dialog that places the Pinpoint widget on the home screen."
+  },
+  "edMenuReminder": "Set a reminder",
+  "@edMenuReminder": {
+    "description": "Item in the ⋯ menu of the note editor (text and checklist notes). Saves the note and opens the reminder editor to set a new reminder."
   }
 }

@@ -1130,12 +1130,16 @@
   "localOnlyBannerTitle": "{count, plural, =1{۱ یادداشت فقط روی این گوشی است} other{{count} یادداشت فقط روی این گوشی است}}",
   "localOnlyBannerBody": "طرح رایگان ۵۰ یادداشت را پشتیبان می‌گیرد. بیشتر از آن روی این گوشی امن می‌ماند و وقتی جا باز شود پشتیبان می‌گیرد.",
   "localOnlyDismiss": "بستن",
-  "notifPromptNudge": "یک بار چند روز دیگر یادآوری کن",
+  "notifPromptNudge": "و یک اعلان برای بازگشت، دو روز دیگر",
   "nudgeTitle": "چیزی برای افزودن دارید؟",
   "nudgeBody": "یادداشت‌هایتان در Pinpoint منتظر شماست.",
   "authContinueWithoutAccount": "ادامه بدون حساب",
   "authGuestHint": "یادداشت‌هایتان تا زمان ورود روی همین گوشی می‌مانند.",
   "obConsentLine": "با ادامه دادن، {terms} و {privacy} را می‌پذیرید",
   "obConsentTerms": "شرایط",
-  "obConsentPrivacy": "سیاست حریم خصوصی"
+  "obConsentPrivacy": "سیاست حریم خصوصی",
+  "widgetOfferTitle": "Pinpoint را به [[صفحه اصلی]] اضافه کنید",
+  "widgetOfferBody": "با یک لمس از صفحه اصلی، یادداشت، چک‌لیست یا یادداشت صوتی تازه بسازید. ویجت هرگز یادداشت‌هایتان را نشان نمی‌دهد.",
+  "widgetOfferAdd": "افزودن ویجت",
+  "edMenuReminder": "تنظیم یادآور"
 }

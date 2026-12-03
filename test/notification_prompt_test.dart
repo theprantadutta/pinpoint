@@ -68,7 +68,8 @@ void main() {
     expect(result, isTrue);
   });
 
-  testWidgets('the nudge is off until someone turns it on', (tester) async {
+  testWidgets('the nudge starts on, in plain sight, and one tap turns it off',
+      (tester) async {
     tester.view.physicalSize = const Size(390, 844) * 2;
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -79,10 +80,14 @@ void main() {
     )));
     await tester.pump();
 
-    expect(tester.widget<SketchToggle>(find.byType(SketchToggle)).value, isFalse);
+    expect(NotificationPromptSheet.nudgeDefault, isTrue);
+    expect(find.text('Plus one nudge to come back in 2 days'),
+        findsOneWidget);
+    expect(tester.widget<SketchToggle>(find.byType(SketchToggle)).value, isTrue);
     await tester.tap(find.byType(SketchToggle));
     await tester.pump();
 
-    expect(nudge, isTrue);
+    expect(nudge, isFalse);
+    expect(tester.widget<SketchToggle>(find.byType(SketchToggle)).value, isFalse);
   });
 }

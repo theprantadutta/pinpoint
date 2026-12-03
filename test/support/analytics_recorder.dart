@@ -179,6 +179,25 @@ class RecordingAnalyticsFacade extends AnalyticsFacade {
   @override
   Future<void> trackNudgeScheduled() async => _rec('nudge_scheduled');
 
+  // --- Early retention ----------------------------------------------------
+
+  @override
+  Future<void> trackWidgetOfferShown() async => _rec('widget_offer_shown');
+
+  @override
+  Future<void> trackWidgetOfferResult({required String outcome}) async =>
+      _rec('widget_offer_result', {'outcome': outcome});
+
+  @override
+  Future<void> trackSecondNoteCreated(
+          {required String hoursSinceFirstBucket}) async =>
+      _rec('second_note_created',
+          {'hours_since_first_bucket': hoursSinceFirstBucket});
+
+  @override
+  Future<void> trackAppReturn({required String dayBucket}) async =>
+      _rec('app_return', {'day_bucket': dayBucket});
+
   // --- Everything else the screens happen to call -------------------------
 
   @override
