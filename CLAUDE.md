@@ -239,6 +239,9 @@ strings. See `lib/services/analytics/analytics_client.dart` for the rules.
   app-bar arrow, and `dispose` flushes a pending autosave. Before this, text typed less than 2 s
   before a system BACK was lost (seen on the A24). A new note is only created once it has real text
   (plain-text check, not the Delta JSON). Guards: `test/editor_leave_saves_test.dart`.
+  **iOS lets the pop through** (`canPop` true on iOS, 4.4.2+50): a route that cannot pop loses the
+  edge swipe-back, and iOS has no BACK for the save-first path to serve, so `dispose` saves there.
+  "Editor closed" (`NoteSavedMoment`) is signalled after that save, so the prompts still see the note.
 - **Sync failure reasons** come from the error type and HTTP status (`lib/sync/sync_failure_reason.dart`),
   not the message text: up to 4.4.0, offline phones were reported as `server_error`.
 - **Store assets:** light theme only. Seed demo data per language with

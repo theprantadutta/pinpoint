@@ -19,10 +19,14 @@ void main() {
 
   test('the full-screen editor signals on dispose and the shell listens', () {
     final editor = readProjectFile('lib/screens/create_note_screen_v2.dart');
-    expect(
-        editor,
-        contains('void dispose() {\n'
-            '    if (!widget.embedded) NoteSavedMoment.editorWasClosed();'));
+    // Signalled from dispose on every full-screen close: after the
+    // save-on-close when there is one (so the prompts see the new note,
+    // covered in editor_leave_saves_test.dart), straight away otherwise.
+    final dispose = editor.substring(editor.indexOf('void dispose() {'));
+    final body = dispose.substring(0, dispose.indexOf('\n  }\n'));
+    expect(body,
+        contains('if (!widget.embedded) NoteSavedMoment.editorWasClosed();'));
+    expect(body, contains('} else if (!widget.embedded) {'));
     final shell = readProjectFile(
         'lib/navigation/bottom-navigation/bottom_navigation_layout.dart');
     expect(shell,

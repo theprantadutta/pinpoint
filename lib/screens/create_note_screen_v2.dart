@@ -332,18 +332,25 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
 
   @override
   void dispose() {
-    if (!widget.embedded) NoteSavedMoment.editorWasClosed();
     WidgetsBinding.instance.removeObserver(this);
     _autoSaveTimer?.cancel();
     // The last line of defence: whatever removed this editor (a pop that
-    // skipped the back handler, the tablet pane switching notes, a redirect),
-    // unsaved text is written now. [_saveNote] reads the controllers before
-    // its first await, so disposing them below cannot lose it. Reminders are
-    // saved only by their button, as before.
-    if (!_isReminder && _shouldSave()) {
+    // skipped the back handler, the iOS swipe-back, the tablet pane switching
+    // notes, a redirect), unsaved text is written now. [_saveNote] reads the
+    // controllers before its first await, so disposing them below cannot lose
+    // it. Reminders are saved only by their button, as before.
+    //
+    // "Editor closed" is signalled after that save, so the after-save prompts
+    // see the note it creates (NoteSavedMoment).
+    final saveOnClose = !_isReminder && _shouldSave();
+    if (saveOnClose) {
       unawaited(_saveNote().catchError((Object e) {
         debugPrint('⚠️ [CreateNoteV2] Saving on close failed: $e');
+      }).whenComplete(() {
+        if (!widget.embedded) NoteSavedMoment.editorWasClosed();
       }));
+    } else if (!widget.embedded) {
+      NoteSavedMoment.editorWasClosed();
     }
     _disposed = true;
     _pageScrollController.dispose();
@@ -829,8 +836,13 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
     // the editor inside the 2-second autosave debounce and dropped what was
     // just typed (4.4.0, A24: type, then BACK twice — keyboard, then editor).
     // The embedded tablet pane is not a route; its dispose saves instead.
+    //
+    // iOS is the exception: a route that cannot pop loses the edge swipe-back
+    // gesture, and iOS has no BACK button for this path to serve. There the
+    // pop goes ahead and dispose saves, as it does for any pop that skips
+    // [_handleBack].
     return PopScope(
-      canPop: widget.embedded,
+      canPop: widget.embedded || defaultTargetPlatform == TargetPlatform.iOS,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _handleBack(context);
       },

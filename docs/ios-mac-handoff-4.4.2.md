@@ -59,7 +59,7 @@ Use a fresh simulator for the first-run items; nothing needs wiping.
 | 4.4.0 | Session expiry | Fresh install, first tap anywhere | Does **not** jump to the sign-in screen |
 | 4.4.0 | Prompts | 2nd note saved, back home | Notification sheet appears and can be dismissed; never on first arrival |
 | 4.4.0 | Review prompt | 5+ notes, 3+ days | StoreKit review request after a save, never from a button |
-| 4.4.1 | **Back = save** | Type, then **swipe back immediately** (iOS edge swipe) | Note is saved. The editor's `PopScope` now handles iOS swipe-back too, so check the gesture still feels right |
+| 4.4.1 | **Back = save** | Type, then **swipe back immediately** (iOS edge swipe) | Note is saved. **Done 3 Dec (4.4.2+50):** `canPop: false` had disabled the swipe on iOS; iOS now pops and `dispose` saves. Checked on the simulator |
 | 4.4.1 | No empty notes | Open a new note, tap the page, wait, leave | No "Empty note" card, and no "Edited" date before typing |
 | 4.4.1 | Voice playback | Play a voice note | Plays. A broken file shows "Couldn't play this recording", no crash |
 | 4.4.2 | Tour then prompts | Fresh install, first note | The tour shows alone; no sheet on top of it |

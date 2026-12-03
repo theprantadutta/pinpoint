@@ -1,5 +1,6 @@
 import 'package:drift/native.dart';
 import 'package:fleather/fleather.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:pinpoint/service_locators/init_service_locators.dart';
 import 'package:pinpoint/services/analytics/analytics_facade.dart';
 import 'package:pinpoint/services/drift_note_folder_service.dart';
 import 'package:pinpoint/services/locale_controller.dart';
+import 'package:pinpoint/services/note_saved_moment.dart';
 import 'package:pinpoint/services/text_note_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -422,5 +424,72 @@ void main() {
     expect(notes, hasLength(1));
     expect(notes.single.content, isNot(contains('Old text')));
     await finish(tester);
+  });
+
+  // iOS: a route that cannot pop loses the edge swipe-back gesture, so the
+  // editor lets iOS pop and saves in dispose instead (4.4.2, found on a Mac).
+  testWidgets('on iOS the editor can be popped, so swipe-back works',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      await openNewNote(tester);
+      final scope = tester.widget<PopScope>(find.descendant(
+          of: find.byType(CreateNoteScreenV2),
+          matching: find.byWidgetPredicate((w) => w is PopScope)).first);
+      expect(scope.canPop, isTrue);
+      await finish(tester);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('on Android the editor still saves before it is popped',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      await openNewNote(tester);
+      final scope = tester.widget<PopScope>(find.descendant(
+          of: find.byType(CreateNoteScreenV2),
+          matching: find.byWidgetPredicate((w) => w is PopScope)).first);
+      expect(scope.canPop, isFalse);
+      await finish(tester);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('an iOS swipe-back right after typing saves the note once',
+      (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    final pendingWhenClosed = <bool>[];
+    void onClosed() => pendingWhenClosed.add(NoteSavedMoment.pending.value);
+    NoteSavedMoment.pending.value = false;
+    NoteSavedMoment.editorClosed.addListener(onClosed);
+    try {
+      await openNewNote(tester);
+      await typeBody(tester, typed);
+
+      // What the swipe does once it commits: pop the route straight away,
+      // well inside the 2-second autosave debounce.
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.state<NavigatorState>(find.byType(Navigator)).maybePop();
+      await tester.pump();
+      await settleDb(tester);
+      await tester.pumpAndSettle();
+
+      await expectSaved(tester);
+      expect(find.text('home'), findsOneWidget);
+      // "Editor closed" comes after the save, so the after-save prompts see
+      // the new note.
+      for (var i = 0; i < 5; i++) {
+        await settleDb(tester);
+      }
+      expect(pendingWhenClosed, [true]);
+      await finish(tester);
+    } finally {
+      NoteSavedMoment.editorClosed.removeListener(onClosed);
+      NoteSavedMoment.pending.value = false;
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 }
