@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<!--
+  Google Play phone screenshots, 1080x1920, Spanish (Latin America).
+  One template for all six shots: pick the shot with ?n=1 ... ?n=6.
+  Same style as the English Play set (play_store_screenshots/): mauve panel, two-line
+  headline with the second line on a yellow marker, subtitle, yellow squiggle, phone below.
+  Captures are real A24 screens in Spanish (caps/, status bar covered, 720px wide).
+  Render command: see README.md in this folder.
+-->
+<style>
+  @font-face { font-family: 'Jakarta'; font-weight: 500;
+    src: url('../../assets/fonts/google_fonts/PlusJakartaSans-Medium.ttf'); }
+  @font-face { font-family: 'Jakarta'; font-weight: 800;
+    src: url('../../assets/fonts/google_fonts/PlusJakartaSans-ExtraBold.ttf'); }
+
+  :root {
+    --mauve: #8E7499; --block-a: #9A81A5; --block-b: #84698F; --wave: #A68EB0;
+    --cream: #F5F3EC; --ink: #141414; --yellow: #F6E27A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: 'Jakarta', system-ui, sans-serif; background: var(--mauve);
+    -webkit-font-smoothing: antialiased; }
+
+  .canvas { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .block { position: absolute; border-radius: 80px; }
+  .block.a { background: var(--block-a); width: 560px; height: 760px; left: -160px; top: 1020px; }
+  .block.b { background: var(--block-b); width: 520px; height: 900px; right: -200px; top: 760px; }
+  .wave { position: absolute; left: 0; top: 260px; width: 1080px; height: 340px; }
+
+  .copy { position: absolute; left: 60px; right: 60px; top: 112px; text-align: center; }
+  h1 { font-weight: 800; font-size: 100px; line-height: 1.04; letter-spacing: -0.04em;
+    color: var(--cream); }
+  h1 mark { display: inline-block; margin-top: 6px; background: var(--yellow); color: var(--ink);
+    border-radius: 22px; padding: 0 26px 8px; }
+  p { margin: 30px auto 0; max-width: 900px; font-weight: 500; font-size: 40px; line-height: 1.3;
+    color: rgba(245, 243, 236, .9); letter-spacing: -0.01em; text-wrap: balance; }
+
+  .squiggle { position: absolute; right: 64px; top: 452px; width: 190px; }
+
+  .phone { position: absolute; left: 186px; top: 572px; width: 708px; height: 1500px;
+    border-radius: 92px; background: #0B0B0B; padding: 16px;
+    box-shadow: 0 40px 70px -24px rgba(35, 15, 45, .55); }
+  .phone .screen { width: 100%; height: 100%; border-radius: 76px; overflow: hidden;
+    background: var(--cream); }
+  .phone img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="block a"></div>
+  <div class="block b"></div>
+  <svg class="wave" viewBox="0 0 1080 340" fill="none" preserveAspectRatio="none">
+    <path d="M-20 250 C 160 190, 330 220, 480 250 C 650 285, 760 120, 900 70 C 990 40, 1050 60, 1110 110"
+      stroke="var(--wave)" stroke-width="64" stroke-linecap="round"/>
+  </svg>
+
+  <section class="copy">
+    <h1 id="h1"></h1>
+    <p id="sub"></p>
+  </section>
+
+  <svg class="squiggle" viewBox="0 0 190 60" fill="none">
+    <path d="M10 38 C 30 6, 50 6, 66 30 S 104 56, 122 30 S 162 6, 180 30"
+      stroke="#F6E27A" stroke-width="13" stroke-linecap="round"/>
+  </svg>
+
+  <div class="phone"><div class="screen"><img id="cap" alt=""></div></div>
+</div>
+<script>
+  // Order and copy of the Spanish (es-419) Play set. Every claim is something the app does.
+  const SHOTS = {
+    1: ['Tus notas,', 'privadas', 'Cifradas en tu teléfono con AES-256', '03-folders'],
+    2: ['Escribe', 'al instante', 'Sin cuenta: abre y empieza', '04-editor'],
+    3: ['Notas de voz', 'con un toque', 'Graba una idea en segundos', '06-voice'],
+    4: ['Listas que', 'sí terminas', 'Marca, reordena y ve tu avance', '05-todos'],
+    5: ['Todo en', 'su lugar', 'Carpetas, fijadas y recordatorios', '01-home'],
+    6: ['Solo tú', 'tienes la llave', 'Bloqueo biométrico y modo de conocimiento cero', '07-privacy'],
+  };
+  const n = new URLSearchParams(location.search).get('n') || '1';
+  const [l1, l2, sub, cap] = SHOTS[n];
+  document.getElementById('h1').innerHTML = `${l1}<br><mark>${l2}</mark>`;
+  document.getElementById('sub').textContent = sub;
+  document.getElementById('cap').src = `caps/${cap}.jpg`;
+</script>
+</body>
+</html>

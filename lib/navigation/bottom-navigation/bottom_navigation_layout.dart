@@ -117,6 +117,8 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
   /// review prompt (see [AppReviewService]).
   void _maybeFollowUp() {
     if (!_introsFinished || _followingUp || !mounted) return;
+    // A replayed tour (Settings) is not part of the intro chain.
+    if (WalkthroughService().isShowing) return;
     if (!NoteSavedMoment.pending.value) return;
     if (!(ModalRoute.isCurrentOf(context) ?? false)) return;
     unawaited(_followUp());
@@ -174,6 +176,10 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
     }
     if (!mounted) return;
     await WalkthroughService().showWalkthroughIfNeeded(context);
+    // The tour's overlay returns at once; nothing else may open over it
+    // (the widget offer did, on the A24).
+    await WalkthroughService().whenDismissed();
+    if (!mounted) return;
     _introsFinished = true;
     _openCapture();
     _maybeFollowUp();
