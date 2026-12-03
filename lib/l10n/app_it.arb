@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Aggiungi Pinpoint alla [[schermata Home]]",
   "widgetOfferBody": "Un tocco dalla schermata Home per una nuova nota, lista o nota vocale. Il widget non mostra mai le tue note.",
   "widgetOfferAdd": "Aggiungi widget",
-  "edMenuReminder": "Imposta promemoria"
+  "edMenuReminder": "Imposta promemoria",
+  "folderDefaultName": "Note"
 }

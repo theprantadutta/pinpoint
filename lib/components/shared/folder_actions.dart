@@ -41,7 +41,8 @@ class FolderActions {
         final text = controller.text.trim();
         if (text.isEmpty) return;
         try {
-          await DriftNoteFolderService.insertNoteFolder(text);
+          await DriftNoteFolderService.insertNoteFolder(text,
+              defaultDisplayName: l10n.folderDefaultName);
         } on FolderTitleTakenException {
           if (!context.mounted) return;
           showErrorToast(
@@ -81,7 +82,8 @@ class FolderActions {
           return;
         }
         try {
-          await DriftNoteFolderService.renameFolder(folderId, text);
+          await DriftNoteFolderService.renameFolder(folderId, text,
+              defaultDisplayName: l10n.folderDefaultName);
         } on FolderTitleTakenException {
           if (!context.mounted) return;
           showErrorToast(

@@ -103,6 +103,7 @@ class DriftNoteService {
                 .map((f) => NoteFolderDto(
                       id: f.noteFolderId,
                       title: f.noteFolderTitle,
+                      uuid: f.uuid,
                     ))
                 .toList());
 
@@ -1532,7 +1533,8 @@ class DriftNoteService {
       if (existingFolder != null) {
         folders.add(NoteFolderDto(
             id: existingFolder.noteFolderId,
-            title: existingFolder.noteFolderTitle));
+            title: existingFolder.noteFolderTitle,
+            uuid: existingFolder.uuid));
       } else {
         final newFolderId = await database.into(database.noteFolders).insert(
             NoteFoldersCompanion.insert(
@@ -1696,6 +1698,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -1753,6 +1756,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -1826,6 +1830,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -1910,6 +1915,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2009,6 +2015,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2066,6 +2073,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2139,6 +2147,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2223,6 +2232,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2322,6 +2332,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2379,6 +2390,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2452,6 +2464,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2536,6 +2549,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2639,6 +2653,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2699,6 +2714,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2775,6 +2791,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }
@@ -2862,6 +2879,7 @@ class DriftNoteService {
             folders.add(NoteFolderDto(
               id: folder.noteFolderId,
               title: folder.noteFolderTitle,
+              uuid: folder.uuid,
             ));
           }
         }

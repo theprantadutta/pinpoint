@@ -8,6 +8,7 @@ import '../../dtos/note_folder_dto.dart';
 import '../../services/dialog_service.dart';
 import '../../services/drift_note_folder_service.dart';
 import '../../services/premium_service.dart';
+import '../../util/default_folder.dart';
 import '../../util/folder_palette.dart';
 import '../../widgets/premium_gate_dialog.dart';
 
@@ -71,7 +72,8 @@ class _ShowNoteFolderBottomSheetState extends State<ShowNoteFolderBottomSheet> {
             (x) => x.id == f.noteFolderId || x.title == f.noteFolderTitle);
       } else {
         _selected
-            .add(NoteFolderDto(id: f.noteFolderId, title: f.noteFolderTitle));
+            .add(NoteFolderDto(
+                id: f.noteFolderId, title: f.noteFolderTitle, uuid: f.uuid));
       }
     });
   }
@@ -101,7 +103,8 @@ class _ShowNoteFolderBottomSheetState extends State<ShowNoteFolderBottomSheet> {
         // holds can be stale (a folder may have arrived from sync).
         final NoteFolderDto folder;
         try {
-          folder = await DriftNoteFolderService.insertNoteFolder(text);
+          folder = await DriftNoteFolderService.insertNoteFolder(text,
+              defaultDisplayName: l10n.folderDefaultName);
         } on FolderTitleTakenException {
           if (!mounted) return;
           showErrorToast(
@@ -165,7 +168,7 @@ class _ShowNoteFolderBottomSheetState extends State<ShowNoteFolderBottomSheet> {
                 children: [
                   for (final f in ordered)
                     _FolderChip(
-                      title: f.noteFolderTitle,
+                      title: f.displayName(l10n),
                       pastel: colors[f.noteFolderId] ?? s.highlight,
                       selected: _isSelected(f),
                       onTap: () => _toggle(f),

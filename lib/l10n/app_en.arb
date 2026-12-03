@@ -5398,5 +5398,9 @@
   "edMenuReminder": "Set a reminder",
   "@edMenuReminder": {
     "description": "Item in the ⋯ menu of the note editor (text and checklist notes). Saves the note and opens the reminder editor to set a new reminder."
+  },
+  "folderDefaultName": "Notes",
+  "@folderDefaultName": {
+    "description": "Display name of the default folder every install starts with (stored internally as 'Random'). Shown as the folder's name on home folder chips, the drawer, My folders, folder pickers, search filters and the note editor's folder chip. A short, general word for a place where notes go, like 'Notes'."
   }
 }

@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Ajoutez Pinpoint à votre [[écran d’accueil]]",
   "widgetOfferBody": "Un appui depuis l’écran d’accueil pour une nouvelle note, liste ou note vocale. Le widget n’affiche jamais vos notes.",
   "widgetOfferAdd": "Ajouter le widget",
-  "edMenuReminder": "Créer un rappel"
+  "edMenuReminder": "Créer un rappel",
+  "folderDefaultName": "Notes"
 }

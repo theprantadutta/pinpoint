@@ -45,6 +45,7 @@ import '../services/premium_service.dart';
 import '../services/ocr_service.dart';
 import '../services/note_attachments/note_attachment_service.dart';
 import '../sync/held_back_notes.dart';
+import '../util/default_folder.dart';
 import '../util/folder_palette.dart';
 import '../util/show_a_toast.dart';
 import '../util/utf16.dart';
@@ -377,6 +378,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
             NoteFolderDto(
               id: folders.first.noteFolderId,
               title: folders.first.noteFolderTitle,
+              uuid: folders.first.uuid,
             )
           ];
         });
@@ -403,7 +405,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
 
       // Set folders
       selectedFolders = existingNote.folders
-          .map((f) => NoteFolderDto(id: f.id, title: f.title))
+          .map((f) => NoteFolderDto(id: f.id, title: f.title, uuid: f.uuid))
           .toList();
 
       // Load type-specific content based on note type
@@ -1984,7 +1986,7 @@ class _CreateNoteScreenV2State extends State<CreateNoteScreenV2> with WidgetsBin
               label: l10n.edInfoFolder,
               value: selectedFolders.isEmpty
                   ? l10n.edInfoNone
-                  : selectedFolders.map((f) => f.title).join(', '),
+                  : selectedFolders.map((f) => f.displayName(l10n)).join(', '),
             ),
           ],
         ),

@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Pinpoint را به [[صفحه اصلی]] اضافه کنید",
   "widgetOfferBody": "با یک لمس از صفحه اصلی، یادداشت، چک‌لیست یا یادداشت صوتی تازه بسازید. ویجت هرگز یادداشت‌هایتان را نشان نمی‌دهد.",
   "widgetOfferAdd": "افزودن ویجت",
-  "edMenuReminder": "تنظیم یادآور"
+  "edMenuReminder": "تنظیم یادآور",
+  "folderDefaultName": "یادداشت‌ها"
 }

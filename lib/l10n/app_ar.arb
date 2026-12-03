@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "أضِف Pinpoint إلى [[الشاشة الرئيسية]]",
   "widgetOfferBody": "لمسة واحدة من الشاشة الرئيسية لملاحظة أو قائمة مهام أو ملاحظة صوتية جديدة. لا تعرض الأداة ملاحظاتك أبدًا.",
   "widgetOfferAdd": "إضافة الأداة",
-  "edMenuReminder": "ضبط تذكير"
+  "edMenuReminder": "ضبط تذكير",
+  "folderDefaultName": "ملاحظات"
 }

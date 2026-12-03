@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "เพิ่ม Pinpoint ไว้ที่[[หน้าจอหลัก]]",
   "widgetOfferBody": "แตะครั้งเดียวจากหน้าจอหลักเพื่อสร้างโน้ต รายการตรวจสอบ หรือโน้ตเสียงใหม่ วิดเจ็ตจะไม่แสดงโน้ตของคุณ",
   "widgetOfferAdd": "เพิ่มวิดเจ็ต",
-  "edMenuReminder": "ตั้งการเตือน"
+  "edMenuReminder": "ตั้งการเตือน",
+  "folderDefaultName": "โน้ต"
 }

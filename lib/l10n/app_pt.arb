@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Adicione o Pinpoint à sua [[tela inicial]]",
   "widgetOfferBody": "Um toque na tela inicial para criar uma nota, lista ou nota de voz. O widget nunca mostra suas notas.",
   "widgetOfferAdd": "Adicionar widget",
-  "edMenuReminder": "Criar lembrete"
+  "edMenuReminder": "Criar lembrete",
+  "folderDefaultName": "Notas"
 }

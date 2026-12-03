@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Añade Pinpoint a tu [[pantalla de inicio]]",
   "widgetOfferBody": "Un toque desde tu pantalla de inicio para una nota, lista o nota de voz nueva. El widget nunca muestra tus notas.",
   "widgetOfferAdd": "Añadir widget",
-  "edMenuReminder": "Crear recordatorio"
+  "edMenuReminder": "Crear recordatorio",
+  "folderDefaultName": "Notas"
 }

@@ -1141,5 +1141,6 @@
   "widgetOfferTitle": "Pinpoint আপনার [[হোম স্ক্রিনে]] যোগ করুন",
   "widgetOfferBody": "হোম স্ক্রিন থেকে এক ট্যাপে নতুন নোট, চেকলিস্ট বা ভয়েস নোট। উইজেট কখনো আপনার নোট দেখায় না।",
   "widgetOfferAdd": "উইজেট যোগ করুন",
-  "edMenuReminder": "রিমাইন্ডার সেট করুন"
+  "edMenuReminder": "রিমাইন্ডার সেট করুন",
+  "folderDefaultName": "নোট"
 }
