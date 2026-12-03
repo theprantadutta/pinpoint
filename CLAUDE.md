@@ -309,9 +309,9 @@ the A24 (ask the other sessions if it is free), then merge and push. Offline mus
 - [x] 5. (Guest mode in 4.3.0; new-account and other-account sign-in tested by unit tests only) Write before signing in (F9): safe guest-to-account key adoption, regression tests first, never
       lose a key or a note
 - [x] 6. One opt-in local nudge on day 2 or 3 for people who wrote a note, with no note content
-- [~] 7. Store listings lead with encryption, offline and voice (copy in `pinpoint/docs/store-listing-4.3.0.md`).
+- [x] 7. Store listings lead with encryption, offline and voice (copy in `pinpoint/docs/store-listing-4.3.0.md`).
       English and new es-419 listing are saved as **drafts** in the Play listing editor but were
-      never sent for review (24 Nov 2026); the live page still shows the old copy
+      sent for review with 4.4.2 on 3 Dec 2026 (see item 11)
 - [x] 8. Write-first first run, notification and review prompts after a success, analytics events
       and GA4 custom dimensions: 4.4.0+47, sent to Play review 24 Nov 2026
 - [x] 10. 4.4.1+48 sent to Play review 26 Nov 2026: editor saves on system BACK, no empty notes,
@@ -322,7 +322,7 @@ the A24 (ask the other sessions if it is free), then merge and push. Offline mus
       new names (en "Pinpoint: Secure Notes & Voice", es "Pinpoint: Notas privadas y voz"), content
       rating fixed to Everyone/3+, widget offer after first note, nudge on by default, reminder from
       any note, one localized default folder. All sent to Play review together. Decision gate
-      mid-Jan 2026+1: store CTR >30% and D7 >15% for 2+ note users, else maintenance mode
+      mid-January 2027: store CTR >30% and D7 >15% for 2+ note users, else maintenance mode
 - [ ] 9. Around 8 Dec 2026: compare the 4.4.0 funnel with 4.3.x (first note, D1/D7, guest_converted,
       notification opt-in) before building more. Baseline, 28 days to 23 Nov: 435 first opens →
       314 onboarding → 254 terms → 116 first notes; 317 uninstalls
