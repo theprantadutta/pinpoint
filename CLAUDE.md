@@ -241,6 +241,9 @@ strings. See `lib/services/analytics/analytics_client.dart` for the rules.
   (plain-text check, not the Delta JSON). Guards: `test/editor_leave_saves_test.dart`.
 - **Sync failure reasons** come from the error type and HTTP status (`lib/sync/sync_failure_reason.dart`),
   not the message text: up to 4.4.0, offline phones were reported as `server_error`.
+- **Store assets:** light theme only. Seed demo data per language with
+  `--dart-define=PINPOINT_SEED_DEMO=true --dart-define=PINPOINT_SEED_LOCALE=es|pt|en` on a fresh
+  install; Spanish graphics and their HTML sources live in `pinpoint/store/es-419/`.
 - **Analytics:** every event and parameter is listed in `pinpoint/docs/analytics-events.md`, with
   the GA4 custom dimensions registered for them (property `p512318286`). A new parameter needs a
   dimension there before it shows in reports.
@@ -314,6 +317,12 @@ the A24 (ask the other sessions if it is free), then merge and push. Offline mus
 - [x] 10. 4.4.1+48 sent to Play review 26 Nov 2026: editor saves on system BACK, no empty notes,
       voice playback errors handled, correct sync failure reasons. Backend: account deletion no
       longer fails for users with folders (deployed by the owner, 26 Nov)
+- [x] 11. Growth audit (3 Dec 2026): store converts 15-20% vs ~50% peer median, D1 7%, D30 4%,
+      0 payers; 2+ notes = 10x D30. Shipped 4.4.2+49 with Spanish listing + es-419 screenshots,
+      new names (en "Pinpoint: Secure Notes & Voice", es "Pinpoint: Notas privadas y voz"), content
+      rating fixed to Everyone/3+, widget offer after first note, nudge on by default, reminder from
+      any note, one localized default folder. All sent to Play review together. Decision gate
+      mid-Jan 2026+1: store CTR >30% and D7 >15% for 2+ note users, else maintenance mode
 - [ ] 9. Around 8 Dec 2026: compare the 4.4.0 funnel with 4.3.x (first note, D1/D7, guest_converted,
       notification opt-in) before building more. Baseline, 28 days to 23 Nov: 435 first opens →
       314 onboarding → 254 terms → 116 first notes; 317 uninstalls
