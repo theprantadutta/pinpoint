@@ -12,6 +12,7 @@ import '../database/database.dart';
 import '../dtos/note_folder_dto.dart';
 import '../models/folder_summary.dart';
 import '../service_locators/init_service_locators.dart';
+import '../util/default_folder.dart';
 import '../util/folder_palette.dart';
 
 /// Thrown when a folder title is already taken.
@@ -42,13 +43,13 @@ class DriftNoteFolderService {
         text.contains('note_folders.note_folder_title');
   }
 
-  static final _noteFolders = [
-    'Random',
-    'HomeWork',
-    'Workout',
-    'Office',
-    'Sports',
-  ];
+  /// The folders a new install starts with: only the default, "Random".
+  ///
+  /// Until 4.4.1 every install also got 'HomeWork', 'Workout', 'Office' and
+  /// 'Sports', in English, which filled the free plan's 5-folder cap before
+  /// the person made one of their own. Installs that already have them keep
+  /// them: nothing here deletes or migrates a folder.
+  static const List<String> prepopulatedFolderTitles = [DefaultFolder.title];
 
   /// The folder a note goes in when it has none: "Random", created if it
   /// is missing (an account with no folders yet, or all of them deleted).
@@ -58,7 +59,7 @@ class DriftNoteFolderService {
   /// and autosave swallowed the error, so the note was silently never kept.
   static Future<NoteFolderDto> ensureDefaultFolder() async {
     final database = getIt<AppDatabase>();
-    final title = _noteFolders.first;
+    const title = DefaultFolder.title;
     Future<NoteFolder?> find() => (database.select(database.noteFolders)
           ..where((f) => f.noteFolderTitle.lower().equals(title.toLowerCase())))
         .getSingleOrNull();
@@ -68,8 +69,8 @@ class DriftNoteFolderService {
       final now = DateTime.now();
       await database.into(database.noteFolders).insert(
             NoteFoldersCompanion(
-              uuid: Value(const Uuid().v5(_folderUuidNamespace, title)),
-              noteFolderTitle: Value(title),
+              uuid: Value(DefaultFolder.uuid),
+              noteFolderTitle: const Value(title),
               createdAt: Value(now),
               updatedAt: Value(now),
             ),
@@ -77,17 +78,10 @@ class DriftNoteFolderService {
           );
       folder = await find();
     }
-    return NoteFolderDto(id: folder!.noteFolderId, title: folder.noteFolderTitle);
-  }
-
-  /// UUID v5 namespace for folder uuids derived from their name.
-  static const _folderUuidNamespace = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
-
-  static NoteFolderDto get firstNoteFolder {
     return NoteFolderDto(
-      id: 1,
-      title: _noteFolders.first,
-    );
+        id: folder!.noteFolderId,
+        title: folder.noteFolderTitle,
+        uuid: folder.uuid);
   }
 
   static Stream<List<NoteFolder>> getPrepopulatedNoteFoldersStream() async* {
@@ -104,24 +98,21 @@ class DriftNoteFolderService {
     final database = getIt<AppDatabase>();
     const uuid = Uuid();
 
-    // CRITICAL: Use deterministic UUIDs based on folder name
-    // This ensures the same folder name always gets the same UUID across devices/reinstalls
-    // Using UUID v5 with a namespace ensures consistency
-    const folderNamespace = _folderUuidNamespace;
-
+    // CRITICAL: deterministic UUIDs (v5 of the stored title), so the same
+    // folder gets the same UUID on every device and reinstall.
     await database.batch(
       (batch) {
         batch.insertAll(
           database.noteFolders,
-          _noteFolders.map(
+          prepopulatedFolderTitles.map(
             (folder) => NoteFoldersCompanion(
-              uuid: Value(uuid.v5(folderNamespace,
-                  folder)), // Deterministic UUID from folder name
+              uuid: Value(uuid.v5(DefaultFolder.uuidNamespace, folder)),
               noteFolderTitle: Value(folder),
               createdAt: now,
               updatedAt: now,
             ),
           ),
+          mode: InsertMode.insertOrIgnore,
         );
       },
     );
@@ -176,23 +167,43 @@ class DriftNoteFolderService {
   /// BINARY collation and so treats "Work" and "work" as different, while the
   /// app treats them as the same folder. This check is the stricter of the two,
   /// which is what users expect.
-  static Future<bool> isTitleTaken(String title, {int? excludingId}) async {
+  ///
+  /// [defaultDisplayName] is the default folder's localized name
+  /// (`AppL10n.folderDefaultName`). While the untouched default folder exists
+  /// it shows under that name, so a second folder of the same name would read
+  /// as a duplicate: the name counts as taken too.
+  static Future<bool> isTitleTaken(String title,
+      {int? excludingId, String? defaultDisplayName}) async {
     final database = getIt<AppDatabase>();
     final query = database.select(database.noteFolders)
       ..where((tbl) => tbl.noteFolderTitle.lower().equals(title.toLowerCase()));
     if (excludingId != null) {
       query.where((tbl) => tbl.noteFolderId.equals(excludingId).not());
     }
-    return await query.getSingleOrNull() != null;
+    if (await query.getSingleOrNull() != null) return true;
+
+    if (defaultDisplayName == null ||
+        title.toLowerCase() != defaultDisplayName.toLowerCase()) {
+      return false;
+    }
+    final defaultFolder = database.select(database.noteFolders)
+      ..where((tbl) =>
+          tbl.uuid.equals(DefaultFolder.uuid) &
+          tbl.noteFolderTitle.equals(DefaultFolder.title));
+    if (excludingId != null) {
+      defaultFolder.where((tbl) => tbl.noteFolderId.equals(excludingId).not());
+    }
+    return await defaultFolder.getSingleOrNull() != null;
   }
 
   /// Creates a folder.
   ///
   /// Throws [FolderTitleTakenException] if the title is in use.
-  static Future<NoteFolderDto> insertNoteFolder(String text) async {
+  static Future<NoteFolderDto> insertNoteFolder(String text,
+      {String? defaultDisplayName}) async {
     final database = getIt<AppDatabase>();
 
-    if (await isTitleTaken(text)) {
+    if (await isTitleTaken(text, defaultDisplayName: defaultDisplayName)) {
       throw FolderTitleTakenException(text);
     }
 
@@ -210,7 +221,7 @@ class DriftNoteFolderService {
 
     try {
       final id = await database.into(database.noteFolders).insert(noteFolder);
-      return NoteFolderDto(id: id, title: text);
+      return NoteFolderDto(id: id, title: text, uuid: noteFolder.uuid.value);
     } catch (e) {
       // The check above closes the common case; this closes the race, where a
       // sync writes the same title between the check and the insert.
@@ -224,10 +235,12 @@ class DriftNoteFolderService {
   /// Throws [FolderTitleTakenException] if another folder already uses
   /// [newTitle]. Renaming a folder to a different casing of its own title is
   /// allowed.
-  static Future<void> renameFolder(int folderId, String newTitle) async {
+  static Future<void> renameFolder(int folderId, String newTitle,
+      {String? defaultDisplayName}) async {
     final database = getIt<AppDatabase>();
 
-    if (await isTitleTaken(newTitle, excludingId: folderId)) {
+    if (await isTitleTaken(newTitle,
+        excludingId: folderId, defaultDisplayName: defaultDisplayName)) {
       throw FolderTitleTakenException(newTitle);
     }
 

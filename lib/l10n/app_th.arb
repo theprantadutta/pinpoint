@@ -1137,5 +1137,6 @@
   "authGuestHint": "โน้ตของคุณจะอยู่ในโทรศัพท์เครื่องนี้จนกว่าคุณจะลงชื่อเข้าใช้",
   "obConsentLine": "เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ{terms}และ{privacy}",
   "obConsentTerms": "ข้อกำหนด",
-  "obConsentPrivacy": "นโยบายความเป็นส่วนตัว"
+  "obConsentPrivacy": "นโยบายความเป็นส่วนตัว",
+  "folderDefaultName": "โน้ต"
 }

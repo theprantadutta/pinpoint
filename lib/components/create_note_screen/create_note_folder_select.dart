@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../dtos/note_folder_dto.dart';
 import '../../services/drift_note_folder_service.dart';
+import '../../util/default_folder.dart';
 import 'show_note_folder_bottom_sheet.dart';
 import 'package:pinpoint/generated/l10n/app_localizations.dart';
 
@@ -19,7 +20,9 @@ class CreateNoteFolderSelect extends StatelessWidget {
   Widget build(BuildContext context) {
     final kPrimaryColor = Theme.of(context).primaryColor;
     final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
-    final selectedFolderString = selectedFolders.map((x) => x.title).join(', ');
+    final l10n = AppL10n.of(context);
+    final selectedFolderString =
+        selectedFolders.map((x) => x.displayName(l10n)).join(', ');
     return GestureDetector(
       onTap: () => _showFolderSelectionSheet(context),
       child: Container(

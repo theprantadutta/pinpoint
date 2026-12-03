@@ -20,6 +20,7 @@ import '../services/drift_note_service.dart';
 import '../services/premium_service.dart';
 import '../services/theme_controller.dart';
 import '../services/user_profile.dart';
+import '../util/default_folder.dart';
 import '../util/note_query.dart';
 import 'app_shell_scope.dart';
 import 'new_note.dart';
@@ -394,9 +395,9 @@ class _FolderList extends StatelessWidget {
                       AppShellScope.maybeOf(context)?.hasPermanentDrawer ??
                           false;
                   if (!permanent) Navigator.of(context).pop();
-                  openFolder(context, f.id, f.title);
+                  openFolder(context, f.id, f.displayName(l10n));
                 },
-                semanticLabel: '${f.title}, ${f.noteCount}',
+                semanticLabel: '${f.displayName(l10n)}, ${f.noteCount}',
                 child: SizedBox(
                   height: 38,
                   child: ExcludeSemantics(
@@ -408,7 +409,7 @@ class _FolderList extends StatelessWidget {
                           PastelSquare(color: f.color, size: 15),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: Text(f.title,
+                            child: Text(f.displayName(l10n),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: t.bodyRegular.copyWith(fontSize: 14)),

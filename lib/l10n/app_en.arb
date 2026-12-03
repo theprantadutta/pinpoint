@@ -5382,5 +5382,9 @@
   "obConsentPrivacy": "Privacy Policy",
   "@obConsentPrivacy": {
     "description": "Link label inside obConsentLine on the first onboarding screen; tapping it opens the Privacy Policy. Written to fit the sentence."
+  },
+  "folderDefaultName": "Notes",
+  "@folderDefaultName": {
+    "description": "Display name of the default folder every install starts with (stored internally as 'Random'). Shown as the folder's name on home folder chips, the drawer, My folders, folder pickers, search filters and the note editor's folder chip. A short, general word for a place where notes go, like 'Notes'."
   }
 }

@@ -1137,5 +1137,6 @@
   "authGuestHint": "تبقى ملاحظاتك على هذا الهاتف حتى تسجّل الدخول.",
   "obConsentLine": "بالمتابعة، فإنك توافق على {terms} و{privacy}",
   "obConsentTerms": "الشروط",
-  "obConsentPrivacy": "سياسة الخصوصية"
+  "obConsentPrivacy": "سياسة الخصوصية",
+  "folderDefaultName": "ملاحظات"
 }

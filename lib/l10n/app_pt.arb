@@ -1137,5 +1137,6 @@
   "authGuestHint": "Suas notas ficam neste celular até você entrar.",
   "obConsentLine": "Ao continuar, você concorda com os {terms} e a {privacy}",
   "obConsentTerms": "Termos",
-  "obConsentPrivacy": "Política de privacidade"
+  "obConsentPrivacy": "Política de privacidade",
+  "folderDefaultName": "Notas"
 }

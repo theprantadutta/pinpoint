@@ -1137,5 +1137,6 @@
   "authGuestHint": "সাইন ইন না করা পর্যন্ত আপনার নোট এই ফোনেই থাকবে।",
   "obConsentLine": "চালিয়ে গেলে আপনি {terms} ও {privacy} মেনে নিচ্ছেন",
   "obConsentTerms": "শর্তাবলি",
-  "obConsentPrivacy": "গোপনীয়তা নীতি"
+  "obConsentPrivacy": "গোপনীয়তা নীতি",
+  "folderDefaultName": "নোট"
 }

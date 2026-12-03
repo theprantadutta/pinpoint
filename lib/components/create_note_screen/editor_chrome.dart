@@ -7,6 +7,7 @@ import '../../dtos/note_folder_dto.dart';
 import '../../screens/encryption_settings_screen.dart';
 import '../../screens/subscription_screen.dart';
 import '../../services/zero_knowledge_service.dart';
+import '../../util/default_folder.dart';
 import '../../util/localized_dates.dart';
 
 /// The editor's top bar (padding 8/20, gap 10): back (or close, in the
@@ -109,11 +110,13 @@ class EditorFolderChip extends StatelessWidget {
     final label = first == null
         ? l10n.edAddToFolder
         : folders.length == 1
-            ? first.title
-            : l10n.edFolderChipMore(first.title, folders.length - 1);
+            ? first.displayName(l10n)
+            : l10n.edFolderChipMore(
+                first.displayName(l10n), folders.length - 1);
     final semantic = first == null
         ? l10n.edAddToFolder
-        : l10n.edFolderChipSemantic(folders.map((f) => f.title).join(', '));
+        : l10n.edFolderChipSemantic(
+            folders.map((f) => f.displayName(l10n)).join(', '));
     final pastel = first == null ? null : colors[first.id];
 
     return SketchPressable(

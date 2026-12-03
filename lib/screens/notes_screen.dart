@@ -16,6 +16,7 @@ import '../service_locators/init_service_locators.dart';
 import '../services/analytics/analytics_facade.dart';
 import '../services/drift_note_folder_service.dart';
 import '../services/filter_service.dart';
+import '../util/default_folder.dart';
 import '../util/note_query.dart';
 
 /// Dock tab 2: every note, as the home masonry grid, with a folder chip row
@@ -295,7 +296,7 @@ class _NotesScreenState extends State<NotesScreen>
     if (folder != null) {
       return EmptyState(
         icon: Icons.folder_open_rounded,
-        title: l10n.flEmptyTitle(folder.title),
+        title: l10n.flEmptyTitle(folder.displayName(l10n)),
         actionLabel: l10n.flEmptyAction,
         onAction: () => NewNote.open(context),
       );
@@ -353,7 +354,7 @@ class _FolderChips extends StatelessWidget {
             final f = folders[i - 1];
             return Center(
               child: SketchChip(
-                label: l10n.homeFolderChip(f.title, f.noteCount),
+                label: l10n.homeFolderChip(f.displayName(l10n), f.noteCount),
                 selected: f.id == selectedId,
                 onTap: () => onSelected(f.id == selectedId ? null : f.id),
               ),

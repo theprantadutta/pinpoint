@@ -1137,5 +1137,6 @@
   "authGuestHint": "یادداشت‌هایتان تا زمان ورود روی همین گوشی می‌مانند.",
   "obConsentLine": "با ادامه دادن، {terms} و {privacy} را می‌پذیرید",
   "obConsentTerms": "شرایط",
-  "obConsentPrivacy": "سیاست حریم خصوصی"
+  "obConsentPrivacy": "سیاست حریم خصوصی",
+  "folderDefaultName": "یادداشت‌ها"
 }

@@ -1137,5 +1137,6 @@
   "authGuestHint": "Le tue note restano su questo telefono finché non accedi.",
   "obConsentLine": "Continuando accetti i {terms} e l’{privacy}",
   "obConsentTerms": "Termini",
-  "obConsentPrivacy": "Informativa sulla privacy"
+  "obConsentPrivacy": "Informativa sulla privacy",
+  "folderDefaultName": "Note"
 }
