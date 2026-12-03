@@ -298,7 +298,7 @@ Why: in the 28 days to 4 Nov, 543 first opens, 353 finished onboarding, 299 acce
 users created a note, 383 uninstalled. Work in this order, one branch per item, tests first, check on
 the A24 (ask the other sessions if it is free), then merge and push. Offline must keep working.
 
-**On a Mac, start with `pinpoint/docs/ios-mac-checklist-4.3.0.md`:** nothing from 4.2.2 or 4.3.0 has run on iOS.
+**On a Mac, start with `pinpoint/docs/ios-mac-handoff-4.4.2.md`:** nothing from 4.2.2 to 4.4.2 has run on iOS or macOS; it also covers App Store Connect.
 
 - [x] 1. (AAB built 5 Nov; onboarding with animations off and the first note event covered by tests only, not on a device) Release 4.2.2: A24 check of the merged crash and analytics fixes (paste, editor scrolling and
       selection handles, onboarding with animations off), add `first_note_created`, bump to 4.2.2+41, AAB
