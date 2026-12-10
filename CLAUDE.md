@@ -326,9 +326,11 @@ the A24 (ask the other sessions if it is free), then merge and push. Offline mus
       rating fixed to Everyone/3+, widget offer after first note, nudge on by default, reminder from
       any note, one localized default folder. All sent to Play review together. Decision gate
       mid-January 2027: store CTR >30% and D7 >15% for 2+ note users, else maintenance mode
-- [ ] 9. Around 8 Dec 2026: compare the 4.4.0 funnel with 4.3.x (first note, D1/D7, guest_converted,
-      notification opt-in) before building more. Baseline, 28 days to 23 Nov: 435 first opens →
-      314 onboarding → 254 terms → 116 first notes; 317 uninstalls
+- [x] 9. Funnel check (done 10 Dec 2026, week 3–9 Dec on 4.4.2): 76 first opens → 66 onboarding →
+      54 guests → 43 first notes (57%, was 27%) → 14 second notes; 10 guest→account; 57 uninstalls.
+      Store install CTR ~18% (was ~15%, peers ~50%). Widget offer 11/11 dismissed; notification
+      sheet 0/9 enabled. Crash-free 100%. Open: `sync_failed{encryption_key}` 92 events / 4 users
+      (`ensureAccountKey` false), to investigate
 
 ## ACTIVE WORK: the 1 November 2026 review (delete this section when every item is done)
 
