@@ -20,19 +20,33 @@ import '../../screens/sync_debug_screen.dart';
 import '../../screens/sync_screen.dart';
 import '../../screens/terms_acceptance_screen.dart';
 import '../../screens/trash_screen.dart';
+import '../../service_locators/init_service_locators.dart';
+import '../../services/analytics/analytics_facade.dart';
 import '../../services/app_review_service.dart';
 import '../../services/backend_auth_service.dart';
+import '../../services/capture/home_widget_pinner.dart';
+import '../../services/come_back_nudge.dart';
 import '../../services/drift_note_service.dart';
 import '../../services/firebase_notification_service.dart';
 import '../../services/locale_controller.dart';
 import '../../services/walkthrough_service.dart';
 import '../../util/show_a_toast.dart';
+import '../shared/notification_prompt.dart';
+import '../shared/widget_offer.dart';
 import 'settings_about_sheet.dart';
 import 'settings_widgets.dart';
 
-/// GENERAL: language, display, notifications.
+/// GENERAL: language, display, notifications, the come-back reminder and
+/// (Android) the home screen widget.
+///
+/// Notifications and the widget are offered here and nowhere else: since
+/// Dec 2026 nothing asks for them after a note is saved.
 class SettingsGeneralGroup extends StatefulWidget {
   const SettingsGeneralGroup({super.key});
+
+  /// The quick-capture widget exists on Android only.
+  @visibleForTesting
+  static bool showWidgetRow = Platform.isAndroid;
 
   @override
   State<SettingsGeneralGroup> createState() => _SettingsGeneralGroupState();
@@ -41,12 +55,23 @@ class SettingsGeneralGroup extends StatefulWidget {
 class _SettingsGeneralGroupState extends State<SettingsGeneralGroup>
     with WidgetsBindingObserver {
   bool? _notificationsOn;
+  bool _nudgeOn = false;
+
+  /// The system was asked on this visit and said no. Asking again would
+  /// show nothing on some phones, so the next tap opens its settings page.
+  bool _askedThisVisit = false;
+
+  /// The launcher's pin dialog is up; a second tap would stack another.
+  bool _pinning = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _readNotifications();
+    ComeBackNudge.isEnabled().then((on) {
+      if (mounted) setState(() => _nudgeOn = on);
+    });
   }
 
   @override
@@ -70,6 +95,67 @@ class _SettingsGeneralGroupState extends State<SettingsGeneralGroup>
       on = false;
     }
     if (mounted) setState(() => _notificationsOn = on);
+  }
+
+  /// Off: ask the system (or open its settings page where it will not ask).
+  /// On: the system settings page, the only place to turn them off.
+  Future<void> _onNotificationsTap() async {
+    PinpointHaptics.medium();
+    if (_notificationsOn == true) {
+      await openAppSettings();
+      return;
+    }
+    await _turnOnNotifications(trigger: 'settings');
+  }
+
+  Future<bool> _turnOnNotifications({required String trigger}) async {
+    final granted = await NotificationPrompt.enableFromSettings(
+      trigger: trigger,
+      useSystemSettings: _askedThisVisit,
+    );
+    if (!granted) _askedThisVisit = true;
+    await _readNotifications();
+    return granted;
+  }
+
+  Future<void> _setNudge(bool on) async {
+    PinpointHaptics.light();
+    final l10n = AppL10n.of(context);
+    if (on && _notificationsOn != true) {
+      final granted = await _turnOnNotifications(trigger: 'settings_nudge');
+      if (!mounted) return;
+      if (!granted) {
+        showInfoToast(
+          context: context,
+          title: l10n.stNudgeNeedsNotificationsTitle,
+          description: l10n.stNudgeNeedsNotificationsBody,
+        );
+        return;
+      }
+    }
+    setState(() => _nudgeOn = on);
+    await ComeBackNudge.setEnabled(on,
+        title: l10n.nudgeTitle, body: l10n.nudgeBody);
+    if (on) getIt<AnalyticsFacade>().trackNudgeScheduled(trigger: 'settings');
+  }
+
+  Future<void> _addWidget() async {
+    if (_pinning) return;
+    PinpointHaptics.medium();
+    final l10n = AppL10n.of(context);
+    _pinning = true;
+    try {
+      final outcome = await WidgetOffer.addFromSettings();
+      if (outcome == PinOutcome.unsupported && mounted) {
+        showInfoToast(
+          context: context,
+          title: l10n.stHomeWidgetManualTitle,
+          description: l10n.stHomeWidgetManualBody,
+        );
+      }
+    } finally {
+      _pinning = false;
+    }
   }
 
   @override
@@ -103,11 +189,24 @@ class _SettingsGeneralGroupState extends State<SettingsGeneralGroup>
               ? null
               : SettingsValue(_notificationsOn! ? l10n.stOn : l10n.stOff),
           chevron: true,
-          onTap: () {
-            PinpointHaptics.medium();
-            openAppSettings();
-          },
+          onTap: _onNotificationsTap,
         ),
+        SketchRow(
+          label: l10n.stComeBackNudge,
+          subtitle: l10n.stComeBackNudgeSubtitle,
+          onTap: () => _setNudge(!_nudgeOn),
+          trailing: SketchToggle(
+            value: _nudgeOn,
+            semanticLabel: l10n.stComeBackNudge,
+            onChanged: _setNudge,
+          ),
+        ),
+        if (SettingsGeneralGroup.showWidgetRow)
+          SketchRow(
+            label: l10n.stHomeWidget,
+            subtitle: l10n.stHomeWidgetSubtitle,
+            onTap: _addWidget,
+          ),
       ],
     );
   }

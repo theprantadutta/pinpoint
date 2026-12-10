@@ -5,7 +5,7 @@ import 'support/project_source.dart';
 
 /// A24, Nov 2026: the router's change notification fired while the closing
 /// editor was still the top route, so the shell never re-checked and the
-/// notification sheet never appeared after a saved note. The editor now
+/// follow-up prompt never ran after a saved note. The editor now
 /// signals from dispose, once its route is gone.
 void main() {
   test('editorWasClosed ticks after the current microtask', () async {

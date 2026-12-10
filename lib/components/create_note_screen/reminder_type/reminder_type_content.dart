@@ -253,8 +253,8 @@ class _ReminderTypeContentState extends State<ReminderTypeContent> {
         // Validate it's in the future
         if (selectedDateTime.isAfter(DateTime.now())) {
           // The reminder is real now, so this is the moment to make sure it
-          // can ring: the notification sheet waits for a second note and
-          // may never have been shown. Before the status line below appears,
+          // can ring: nothing else asks for notifications unless the person
+          // turns them on in Settings. Before the status line below appears,
           // so it reads the answer.
           await NotificationPrompt.requestForReminder();
           if (!mounted) return;

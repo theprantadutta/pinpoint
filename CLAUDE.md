@@ -225,11 +225,17 @@ strings. See `lib/services/analytics/analytics_client.dart` for the rules.
   there is no checkbox screen any more). **Get started** records the agreement, starts guest mode
   and opens a blank note; **Log in** goes to sign-in. Logic in `lib/services/first_run.dart`. Sign-in
   is still required to buy Premium, sync or back up.
-- **Prompts after a success, never on arrival (4.4.0):** the notification sheet shows once the
-  person has 2+ notes, right after a new note is saved and the full-screen editor has closed
-  (`NoteSavedMoment`, signalled from the editor's `dispose`: the router notifies while the closing
-  editor is still on top). Dismissible, one re-ask after 7 days. Picking a reminder time asks the
-  system directly. The review prompt needs 5+ notes, 3+ days since first use and a 90-day cooldown.
+- **Optional features live in Settings, never pushed (Dec 2026):** after a saved note the only
+  prompt is the review prompt (5+ notes, 3+ days since first use, 90-day cooldown), run once the
+  full-screen editor has closed (`NoteSavedMoment`, signalled from the editor's `dispose`: the
+  router notifies while the closing editor is still on top). The widget offer and the notification
+  sheet that 4.4.x showed after the first/second note are gone (11/11 dismissed, 0/9 opt-ins): the
+  owner's rule is that these are features people choose, so never put them in front of anyone at
+  onboarding or after a note. Settings > General has the Notifications row (off: asks the system,
+  or opens the system page if it will not ask), the **Come-back reminder** switch (off by default;
+  while on, one local notification two days after the last app open, no note content) and, on
+  Android, **Add home screen widget** (launcher pin; explains how to add it by hand where pinning is
+  unsupported). Picking a reminder time still asks the system directly.
 - **Session expiry needs a session:** `ApiService` only reports an expired session when a token
   existed, and the redirect (`lib/navigation/session_expiry.dart`) skips splash, onboarding, the
   legal reader and sign-in. Without this, a refused startup request on a fresh install sent the

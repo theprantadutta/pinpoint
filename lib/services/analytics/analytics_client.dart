@@ -208,12 +208,15 @@ abstract class AnalyticsClient {
   Future<void> trackPremiumGateShown({required String feature});
 
   // Notifications and rating. Closed-set values only, never content.
-  /// [attempt]: 'first' | 'reask'. [trigger]: 'note_saved'.
+  /// [attempt]: 'first' | 'reask'. [trigger]: 'settings' | 'settings_nudge'
+  /// (before Dec 2026: 'note_saved').
   Future<void> trackNotificationPromptShown(
       {required String attempt, required String trigger});
 
-  /// [outcome]: 'enabled' | 'not_now' | 'dismissed'. [granted]: what the
-  /// system permission dialog answered (false when it was never shown).
+  /// [outcome]: 'enabled' (the system was asked) | 'system_settings' (it
+  /// would not ask again, so its settings page opened); before Dec 2026 also
+  /// 'not_now' | 'dismissed'. [granted]: what the system permission dialog
+  /// answered (false when it was never shown).
   Future<void> trackNotificationPermissionResult(
       {required bool granted, required String outcome});
 
@@ -224,14 +227,14 @@ abstract class AnalyticsClient {
   /// [notesBucket]: '5-9' | '10-24' | '25+'.
   Future<void> trackReviewPromptRequested({required String notesBucket});
 
-  /// The opt-in come-back nudge was scheduled.
-  Future<void> trackNudgeScheduled();
+  /// The opt-in come-back reminder was turned on. [trigger]: 'settings'.
+  Future<void> trackNudgeScheduled({required String trigger});
 
   // Early retention (docs/analytics-events.md, "Early retention").
   // Closed-set values only, never content.
 
-  /// The one-time "Add Pinpoint to your home screen" sheet opened.
-  Future<void> trackWidgetOfferShown();
+  /// "Add home screen widget" was tapped. [trigger]: 'settings'.
+  Future<void> trackWidgetOfferShown({required String trigger});
 
   /// How the widget offer ended. [outcome]: 'added' | 'dismissed' |
   /// 'unsupported' (the launcher cannot pin a widget from the app).

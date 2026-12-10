@@ -445,16 +445,16 @@ class AnalyticsFacade implements AnalyticsClient {
   }
 
   @override
-  Future<void> trackNudgeScheduled() async {
-    unawaited(_logger?.trackNudgeScheduled());
-    _trackFirebase((c) => c.trackNudgeScheduled());
+  Future<void> trackNudgeScheduled({required String trigger}) async {
+    unawaited(_logger?.trackNudgeScheduled(trigger: trigger));
+    _trackFirebase((c) => c.trackNudgeScheduled(trigger: trigger));
   }
 
   // Early retention
   @override
-  Future<void> trackWidgetOfferShown() async {
-    unawaited(_logger?.trackWidgetOfferShown());
-    _trackFirebase((c) => c.trackWidgetOfferShown());
+  Future<void> trackWidgetOfferShown({required String trigger}) async {
+    unawaited(_logger?.trackWidgetOfferShown(trigger: trigger));
+    _trackFirebase((c) => c.trackWidgetOfferShown(trigger: trigger));
   }
 
   @override
