@@ -306,12 +306,12 @@ class FirebaseAnalyticsClient implements AnalyticsClient {
           parameters: {'notes_bucket': notesBucket});
 
   @override
-  Future<void> trackNudgeScheduled() =>
-      _analytics.logEvent(name: 'nudge_scheduled');
+  Future<void> trackNudgeScheduled({required String trigger}) => _analytics
+      .logEvent(name: 'nudge_scheduled', parameters: {'trigger': trigger});
 
   @override
-  Future<void> trackWidgetOfferShown() =>
-      _analytics.logEvent(name: 'widget_offer_shown');
+  Future<void> trackWidgetOfferShown({required String trigger}) => _analytics
+      .logEvent(name: 'widget_offer_shown', parameters: {'trigger': trigger});
 
   @override
   Future<void> trackWidgetOfferResult({required String outcome}) =>

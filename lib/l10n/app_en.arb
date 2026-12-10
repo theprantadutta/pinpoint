@@ -3948,6 +3948,38 @@
   "@stNotifications": {
     "description": "Settings row showing whether notifications are allowed; opens the system notification settings for the app."
   },
+  "stComeBackNudge": "Come-back reminder",
+  "@stComeBackNudge": {
+    "description": "Settings > General: label of the switch that turns on the come-back reminder, a single local notification sent if the person has not opened the app for 2 days."
+  },
+  "stComeBackNudgeSubtitle": "One reminder if you haven't opened Pinpoint in 2 days. It never shows your notes.",
+  "@stComeBackNudgeSubtitle": {
+    "description": "Settings > General: line under the come-back reminder switch explaining what it does. 'Pinpoint' is the app name; do not translate it."
+  },
+  "stNudgeNeedsNotificationsTitle": "Notifications are off",
+  "@stNudgeNeedsNotificationsTitle": {
+    "description": "Toast title shown when the person turns on the come-back reminder in Settings but notifications are not allowed."
+  },
+  "stNudgeNeedsNotificationsBody": "Turn on notifications to get the come-back reminder.",
+  "@stNudgeNeedsNotificationsBody": {
+    "description": "Toast text under 'Notifications are off', shown when the come-back reminder cannot be turned on because notifications are not allowed."
+  },
+  "stHomeWidget": "Add home screen widget",
+  "@stHomeWidget": {
+    "description": "Settings > General (Android only): row that asks the phone's launcher to add Pinpoint's quick-capture widget to the home screen."
+  },
+  "stHomeWidgetSubtitle": "A new note, checklist or voice note in one tap",
+  "@stHomeWidgetSubtitle": {
+    "description": "Settings > General (Android only): line under 'Add home screen widget' describing the widget's three buttons (new text note, checklist, voice note)."
+  },
+  "stHomeWidgetManualTitle": "Add it from your home screen",
+  "@stHomeWidgetManualTitle": {
+    "description": "Toast title shown after tapping 'Add home screen widget' on a phone whose launcher cannot add the widget from inside the app."
+  },
+  "stHomeWidgetManualBody": "Touch and hold an empty spot on your home screen, tap Widgets, then find Pinpoint.",
+  "@stHomeWidgetManualBody": {
+    "description": "Toast text explaining how to add the widget by hand from the launcher. 'Widgets' is the launcher's menu item; 'Pinpoint' is the app name, do not translate it."
+  },
   "stSectionNotes": "Notes",
   "@stSectionNotes": {
     "description": "Settings group overline above My folders, Archive, Trash, Sync and Import. Rendered in capitals."
@@ -4943,34 +4975,6 @@
   "@updateReadyRestart": {
     "description": "Android only. Button on the 'Update downloaded' pill. Restarts the app to install the update. Keep it very short."
   },
-  "notifPromptTitle": "Never miss a [[reminder]]",
-  "@notifPromptTitle": {
-    "description": "Title of the one-time sheet asking the user to turn on notifications. The part in [[double brackets]] gets a yellow marker highlight: keep the brackets around the most important word(s) of your translation."
-  },
-  "notifPromptBody": "Turn on notifications so your reminders arrive on time, even when Pinpoint is closed.",
-  "@notifPromptBody": {
-    "description": "Body of the notification permission sheet, under the title. 'Pinpoint' is the app name: do not translate it."
-  },
-  "notifPromptPointOnly": "Only the reminders you set",
-  "@notifPromptPointOnly": {
-    "description": "Short reassurance line on the notification permission sheet: the app only notifies about reminders the user created."
-  },
-  "notifPromptPointSettings": "Change it any time in Settings",
-  "@notifPromptPointSettings": {
-    "description": "Short reassurance line on the notification permission sheet: the choice can be changed later in the app's Settings screen."
-  },
-  "notifPromptPreviewTitle": "Call the dentist",
-  "@notifPromptPreviewTitle": {
-    "description": "Example reminder title shown inside a mock notification on the permission sheet. Any short everyday task works."
-  },
-  "notifPromptPreviewNow": "now",
-  "@notifPromptPreviewNow": {
-    "description": "Tiny timestamp in the mock notification on the permission sheet, as phones show for a notification that just arrived."
-  },
-  "notifPromptEnable": "Turn on notifications",
-  "@notifPromptEnable": {
-    "description": "Primary button on the notification permission sheet. Opens the system permission prompt."
-  },
   "edVoiceTooLargeToSync": "Over {megabytes} MB, so this recording stays on this device and won't sync. Record shorter notes to back them up.",
   "@edVoiceTooLargeToSync": {
     "description": "Muted line under a recorded voice note whose audio file is larger than the cloud upload limit. Explains the recording is kept only on this phone and how to get it backed up (record shorter notes). 'MB' is megabytes.",
@@ -5347,10 +5351,6 @@
   "@localOnlyDismiss": {
     "description": "Spoken label of the × button that hides the 'notes are only on this phone' banner on the home screen."
   },
-  "notifPromptNudge": "Plus one nudge to come back in 2 days",
-  "@notifPromptNudge": {
-    "description": "Switch on the one-time notifications sheet, on by default and easy to turn off. When on, besides the reminders the user sets, the app sends a single notification two days later inviting them back. It never mentions note content. Avoid the word used for 'Reminder' (the app feature) if your language allows."
-  },
   "nudgeTitle": "Anything to add?",
   "@nudgeTitle": {
     "description": "Title of the one-time notification sent about two days after the person opted in. Friendly, never mentions the content of a note."
@@ -5382,18 +5382,6 @@
   "obConsentPrivacy": "Privacy Policy",
   "@obConsentPrivacy": {
     "description": "Link label inside obConsentLine on the first onboarding screen; tapping it opens the Privacy Policy. Written to fit the sentence."
-  },
-  "widgetOfferTitle": "Add Pinpoint to your [[home screen]]",
-  "@widgetOfferTitle": {
-    "description": "Title of a one-time sheet shown after the user's first note, offering to put the Pinpoint quick-capture widget on the Android home screen. The part in [[double brackets]] gets a yellow marker highlight: keep the brackets around the most important word(s) of your translation. 'Pinpoint' is the app name: do not translate it."
-  },
-  "widgetOfferBody": "One tap from your home screen to a new note, checklist or voice note. The widget never shows your notes.",
-  "@widgetOfferBody": {
-    "description": "Body of the home screen widget offer sheet, under its title. The widget has three buttons (new note, checklist, voice note) and shows no note text."
-  },
-  "widgetOfferAdd": "Add widget",
-  "@widgetOfferAdd": {
-    "description": "Main button on the home screen widget offer sheet. Opens the system dialog that places the Pinpoint widget on the home screen."
   },
   "edMenuReminder": "Set a reminder",
   "@edMenuReminder": {

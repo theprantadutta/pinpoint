@@ -431,12 +431,13 @@ class LogoutService {
         // recreated for the next account, and every note save then failed.)
         'notification_permission_requested',
         // The rest of this device's prompt history, so signing out does not
-        // reset a "not now" or the review cooldown.
-        'notification_prompt_deferred_at_ms',
+        // reset the review cooldown.
         'review_first_use_ms', 'review_last_prompt_ms',
-        // Early-retention prompt and funnel history (WidgetOffer.doneKey,
-        // AppReturnEvent.reportedKey, FirstNoteEvent.firstNoteAtKey).
-        'widget_offer_done', 'app_return_reported_buckets',
+        // The come-back reminder switch in Settings (ComeBackNudge.enabledKey).
+        'come_back_nudge_enabled',
+        // Early-retention funnel history (AppReturnEvent.reportedKey,
+        // FirstNoteEvent.firstNoteAtKey).
+        'app_return_reported_buckets',
         'first_note_created_at_ms',
         // This install's identity and its store purchases. A purchase made
         // on this phone belongs to the phone's store account, not to the

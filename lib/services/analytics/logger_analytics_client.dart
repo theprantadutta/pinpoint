@@ -265,10 +265,12 @@ class LoggerAnalyticsClient implements AnalyticsClient {
       _log('review_prompt_requested', {'notes_bucket': notesBucket});
 
   @override
-  Future<void> trackNudgeScheduled() async => _log('nudge_scheduled');
+  Future<void> trackNudgeScheduled({required String trigger}) async =>
+      _log('nudge_scheduled', {'trigger': trigger});
 
   @override
-  Future<void> trackWidgetOfferShown() async => _log('widget_offer_shown');
+  Future<void> trackWidgetOfferShown({required String trigger}) async =>
+      _log('widget_offer_shown', {'trigger': trigger});
 
   @override
   Future<void> trackWidgetOfferResult({required String outcome}) async =>

@@ -57,14 +57,14 @@ Use a fresh simulator for the first-run items; nothing needs wiping.
 | 4.4.0 | Write first | Fresh install, tap **Get started** | Consent line under the buttons, then straight into a blank note as a guest. **Log in** goes to sign-in |
 | 4.4.0 | Legal links | Tap "Terms" / "Privacy Policy" on onboarding | The view-only reader opens on the right tab, and Back returns to onboarding |
 | 4.4.0 | Session expiry | Fresh install, first tap anywhere | Does **not** jump to the sign-in screen |
-| 4.4.0 | Prompts | 2nd note saved, back home | Notification sheet appears and can be dismissed; never on first arrival |
+| Dec 2026 | Prompts | 2nd note saved, back home | **No** notification sheet any more (moved to Settings). Settings > General > Notifications while off asks the system once, then opens iOS Settings |
 | 4.4.0 | Review prompt | 5+ notes, 3+ days | StoreKit review request after a save, never from a button |
 | 4.4.1 | **Back = save** | Type, then **swipe back immediately** (iOS edge swipe) | Note is saved. **Done 3 Dec (4.4.2+50):** `canPop: false` had disabled the swipe on iOS; iOS now pops and `dispose` saves. Checked on the simulator |
 | 4.4.1 | No empty notes | Open a new note, tap the page, wait, leave | No "Empty note" card, and no "Edited" date before typing |
 | 4.4.1 | Voice playback | Play a voice note | Plays. A broken file shows "Couldn't play this recording", no crash |
 | 4.4.2 | Tour then prompts | Fresh install, first note | The tour shows alone; no sheet on top of it |
-| 4.4.2 | Widget offer | First note on iOS | **No** widget sheet: `HomeWidgetPinner` returns unsupported on iOS and logs `widget_offer_result{unsupported}` once |
-| 4.4.2 | Nudge | Notification sheet | "Plus one nudge to come back in 2 days" is **on** by default. Turn on → one local notification 2 days out at 10:00 |
+| Dec 2026 | Widget | Settings on iOS | **No** "Add home screen widget" row on iOS (no widget there yet), and no widget sheet after a note |
+| Dec 2026 | Nudge | Settings > General | "Come-back reminder" is **off** by default. Switching it on (asks for notifications if needed) → one local notification at 10:00 two days after the last app open |
 | 4.4.2 | Reminder from a note | ••• menu on a text or checklist note | "Set a reminder" saves the note and opens the reminder editor |
 | 4.4.2 | Default folder | Fresh install | Exactly one folder, named in the device language ("Notas" in es). Existing users keep their 5 |
 | all | RTL | Switch the app to Arabic or Persian (Settings → Language) | Layout mirrors; the consent-line links still work |

@@ -7,8 +7,6 @@ import 'package:pinpoint/generated/l10n/app_localizations.dart';
 
 import '../../components/onboarding/whats_new_sheet.dart';
 import '../../components/shared/app_update_prompt.dart';
-import '../../components/shared/notification_prompt.dart';
-import '../../components/shared/widget_offer.dart';
 import '../../service_locators/init_service_locators.dart';
 import '../../services/analytics/analytics_facade.dart';
 import '../../services/analytics/app_return_event.dart';
@@ -58,13 +56,27 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
   void initState() {
     super.initState();
     CaptureInbox.pending.addListener(_openCapture);
-    unawaited(ComeBackNudge.cancelIfReturned());
     // Records first use (for the review prompt) and reports app_return.
     _reportReturn();
     _lifecycle = AppLifecycleListener(onResume: _reportReturn);
     NoteSavedMoment.pending.addListener(_maybeFollowUp);
     NoteSavedMoment.editorClosed.addListener(_maybeFollowUp);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _runIntros());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _refreshNudge();
+      _runIntros();
+    });
+  }
+
+  /// The opt-in come-back reminder (Settings) moves two days out from every
+  /// start; a one-off one from the old sheet is dropped once they are back.
+  void _refreshNudge() {
+    if (!mounted) return;
+    final l10n = AppL10n.of(context);
+    unawaited(
+        ComeBackNudge.refresh(title: l10n.nudgeTitle, body: l10n.nudgeBody)
+            .catchError((Object e) {
+      debugPrint('⚠️ come-back reminder not refreshed: $e');
+    }));
   }
 
   @override
@@ -111,10 +123,9 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
 
   /// After a success: a new note saved in the full-screen editor, and the
   /// shell is the current route again. Runs once per moment, never during
-  /// the intros, and at most one prompt per moment, first due wins: the
-  /// home-screen widget offer after the first note (see [WidgetOffer]), the
-  /// notification ask from the second (see [NotificationPrompt]), then the
-  /// review prompt (see [AppReviewService]).
+  /// the intros. The only follow-up is the review prompt (see
+  /// [AppReviewService]); the widget and notifications are offered in
+  /// Settings only, never pushed after a note (Dec 2026).
   void _maybeFollowUp() {
     if (!_introsFinished || _followingUp || !mounted) return;
     // A replayed tour (Settings) is not part of the intro chain.
@@ -136,9 +147,7 @@ class _BottomNavigationLayoutState extends State<BottomNavigationLayout> {
         NoteSavedMoment.noteCreated();
         return;
       }
-      if (await WidgetOffer.showIfNeeded(context) || !mounted) return;
-      final asked = await NotificationPrompt.showIfNeeded(context);
-      if (!asked && mounted) await AppReviewService().maybeRequestReview();
+      await AppReviewService().maybeRequestReview();
     } finally {
       _followingUp = false;
     }

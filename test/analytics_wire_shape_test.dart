@@ -47,16 +47,16 @@ void main() {
     'guest_converted': (c) =>
         c.trackGuestConverted(method: 'google', entry: 'home_banner'),
     'notification_prompt_shown': (c) =>
-        c.trackNotificationPromptShown(attempt: 'first', trigger: 'note_saved'),
+        c.trackNotificationPromptShown(attempt: 'first', trigger: 'settings'),
     'notification_permission_result': (c) =>
         c.trackNotificationPermissionResult(granted: true, outcome: 'enabled'),
     'reminder_permission_requested': (c) =>
         c.trackReminderPermissionRequested(granted: false),
     'review_prompt_requested': (c) =>
         c.trackReviewPromptRequested(notesBucket: '5-9'),
-    'nudge_scheduled': (c) => c.trackNudgeScheduled(),
+    'nudge_scheduled': (c) => c.trackNudgeScheduled(trigger: 'settings'),
     // Early retention
-    'widget_offer_shown': (c) => c.trackWidgetOfferShown(),
+    'widget_offer_shown': (c) => c.trackWidgetOfferShown(trigger: 'settings'),
     'widget_offer_result': (c) => c.trackWidgetOfferResult(outcome: 'added'),
     'second_note_created': (c) =>
         c.trackSecondNoteCreated(hoursSinceFirstBucket: '1-24'),
