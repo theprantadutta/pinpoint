@@ -335,8 +335,11 @@ the A24 (ask the other sessions if it is free), then merge and push. Offline mus
 - [x] 9. Funnel check (done 10 Dec 2026, week 3–9 Dec on 4.4.2): 76 first opens → 66 onboarding →
       54 guests → 43 first notes (57%, was 27%) → 14 second notes; 10 guest→account; 57 uninstalls.
       Store install CTR ~18% (was ~15%, peers ~50%). Widget offer 11/11 dismissed; notification
-      sheet 0/9 enabled. Crash-free 100%. Open: `sync_failed{encryption_key}` 92 events / 4 users
-      (`ensureAccountKey` false), to investigate
+      sheet 0/9 enabled. Crash-free 100%. Followed up 10 Dec: guests called account endpoints on every launch (241 refused key
+      requests/week; fixed), and offline phones were counted as `encryption_key` (now `offline` etc.).
+      Widget offer and notification sheet moved to Settings (owner: features are a choice). Store
+      listing experiment "Privacy-first screenshots Dec 2026" (en phone screenshots, 50/50,
+      `store/en/`) saved in Publishing overview; read raw per-arm CTR at the mid-January gate
 
 ## ACTIVE WORK: the 1 November 2026 review (delete this section when every item is done)
 
