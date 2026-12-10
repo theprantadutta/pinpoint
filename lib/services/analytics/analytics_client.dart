@@ -1,5 +1,5 @@
 // The closed `reason` codes of `sync_failed` live with the sync code.
-export '../../sync/sync_failure_reason.dart' show syncFailureReason, syncFailureReasons;
+export '../../sync/sync_failure_reason.dart' show keyFailureReason, syncFailureReason, syncFailureReasons;
 
 /// Coarse bucket for a search query's length.
 ///

@@ -213,6 +213,10 @@ class FirebaseNotificationService {
       return;
     }
 
+    // Registration belongs to an account; without a session it is refused.
+    // Sign-in registers again.
+    if (!await ApiService().hasToken()) return;
+
     try {
       final apiService = ApiService();
       await apiService.registerFCMToken(

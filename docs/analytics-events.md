@@ -94,7 +94,7 @@ the error's type and HTTP status, never from its text when an error object exist
 - `unauthorized`: 401
 - `limit`: a plan limit stopped the sync
 - `rate_limited`: 429
-- `encryption_key`: the account's key is not on this device yet
+- `encryption_key`: the account key could not be settled and nothing more specific is known. From 4.4.3 a phone that was offline, or a refused session, while fetching the key reports `offline` / `timeout` / `unauthorized` instead (4.4.1–4.4.2 counted those as `encryption_key`)
 - `rejected`: any other 4xx
 - `server_error`: a 5xx from the API, or from Cloudflare in front of it (52x)
 - `unknown`: anything else, such as a local database or decryption error

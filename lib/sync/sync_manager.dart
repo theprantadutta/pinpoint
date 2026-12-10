@@ -120,7 +120,8 @@ class SyncManager with ChangeNotifier {
     if (!await _accountKeyReady()) {
       const message =
           'Your encryption key is not available yet. Check your connection and try again.';
-      _analytics?.trackSyncFailed(reason: syncFailureReason(message));
+      _analytics?.trackSyncFailed(
+          reason: keyFailureReason(SecureEncryptionService.lastKeySyncError));
       return SyncResult(success: false, message: message);
     }
 

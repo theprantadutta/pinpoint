@@ -81,36 +81,39 @@ class PremiumService extends ChangeNotifier {
         return;
       }
 
-      // Only fetch from backend if SubscriptionManager data is stale
-      try {
-        final apiService = ApiService();
-        final statusResponse = await apiService.getSubscriptionStatus();
+      // Only fetch from backend if SubscriptionManager data is stale. The
+      // account status needs an account: signed out, it is only refused.
+      final apiService = ApiService();
+      if (await apiService.hasToken()) {
+        try {
+          final statusResponse = await apiService.getSubscriptionStatus();
 
-        _isInGracePeriod = statusResponse['is_in_grace_period'] ?? false;
+          _isInGracePeriod = statusResponse['is_in_grace_period'] ?? false;
 
-        if (statusResponse['grace_period_ends_at'] != null) {
-          _gracePeriodEndsAt =
-              DateTime.parse(statusResponse['grace_period_ends_at']);
+          if (statusResponse['grace_period_ends_at'] != null) {
+            _gracePeriodEndsAt =
+                DateTime.parse(statusResponse['grace_period_ends_at']);
+          }
+
+          // Update from backend if available (more authoritative)
+          if (statusResponse['subscription_tier'] != null) {
+            _subscriptionType = statusResponse['subscription_tier'];
+          }
+
+          if (statusResponse['subscription_expires_at'] != null) {
+            _expiresAt =
+                DateTime.parse(statusResponse['subscription_expires_at']);
+          }
+
+          // Check if we're premium based on backend (includes grace period)
+          final isPremiumBackend = statusResponse['is_premium'] ?? false;
+          if (isPremiumBackend && !_isPremium) {
+            _isPremium = isPremiumBackend;
+          }
+        } catch (e) {
+          debugPrint('⚠️ [PremiumService] Could not fetch backend status: $e');
+          // Continue with local status
         }
-
-        // Update from backend if available (more authoritative)
-        if (statusResponse['subscription_tier'] != null) {
-          _subscriptionType = statusResponse['subscription_tier'];
-        }
-
-        if (statusResponse['subscription_expires_at'] != null) {
-          _expiresAt =
-              DateTime.parse(statusResponse['subscription_expires_at']);
-        }
-
-        // Check if we're premium based on backend (includes grace period)
-        final isPremiumBackend = statusResponse['is_premium'] ?? false;
-        if (isPremiumBackend && !_isPremium) {
-          _isPremium = isPremiumBackend;
-        }
-      } catch (e) {
-        debugPrint('⚠️ [PremiumService] Could not fetch backend status: $e');
-        // Continue with local status
       }
 
       debugPrint('💎 [PremiumService] Premium status: $_isPremium');
@@ -241,6 +244,8 @@ class PremiumService extends ChangeNotifier {
   Future<Map<String, dynamic>?> reconcileUsageWithBackend() async {
     try {
       final apiService = ApiService();
+      // Usage is counted per account; without one there is nothing to match.
+      if (!await apiService.hasToken()) return null;
       final result = await apiService.reconcileUsage();
 
       debugPrint('🔄 [PremiumService] Reconciliation result:');
@@ -355,8 +360,11 @@ class PremiumService extends ChangeNotifier {
 
     if (_prefs!.getString(UsageTrackingKeys.quotaPeriod) == null) {
       final lastReset = _prefs!.getString(UsageTrackingKeys.lastMonthlyReset);
-      final since = lastReset == null ? DateTime.now() : DateTime.tryParse(lastReset) ?? DateTime.now();
-      await _prefs!.setString(UsageTrackingKeys.quotaPeriod, quotaPeriodOf(since));
+      final since = lastReset == null
+          ? DateTime.now()
+          : DateTime.tryParse(lastReset) ?? DateTime.now();
+      await _prefs!
+          .setString(UsageTrackingKeys.quotaPeriod, quotaPeriodOf(since));
     }
     _rollQuotaPeriodIfNeeded();
   }
@@ -371,11 +379,13 @@ class PremiumService extends ChangeNotifier {
     final current = quotaPeriodOf(DateTime.now());
     if (prefs.getString(UsageTrackingKeys.quotaPeriod) == current) return;
 
-    debugPrint('🔄 [PremiumService] New quota month $current: resetting monthly limits');
+    debugPrint(
+        '🔄 [PremiumService] New quota month $current: resetting monthly limits');
     prefs.setInt(UsageTrackingKeys.ocrScansThisMonth, 0);
     prefs.setInt(UsageTrackingKeys.exportsThisMonth, 0);
     prefs.setString(UsageTrackingKeys.quotaPeriod, current);
-    prefs.setString(UsageTrackingKeys.lastMonthlyReset, DateTime.now().toIso8601String());
+    prefs.setString(
+        UsageTrackingKeys.lastMonthlyReset, DateTime.now().toIso8601String());
   }
 
   // ============================================
@@ -489,9 +499,12 @@ class PremiumService extends ChangeNotifier {
 
   /// The pending usage for the signed-in account this month, or null.
   PendingUsage? _pendingUsage() {
-    final pending = PendingUsage.decode(_prefs?.getString(PendingUsage.prefsKey));
+    final pending =
+        PendingUsage.decode(_prefs?.getString(PendingUsage.prefsKey));
     final period = quotaPeriodOf(DateTime.now());
-    return pending != null && pending.appliesTo(_accountId, period) ? pending : null;
+    return pending != null && pending.appliesTo(_accountId, period)
+        ? pending
+        : null;
   }
 
   Future<void> _savePending(PendingUsage pending) =>
@@ -503,16 +516,18 @@ class PremiumService extends ChangeNotifier {
     final key = kind == _Metered.ocr
         ? UsageTrackingKeys.ocrScansThisMonth
         : UsageTrackingKeys.exportsThisMonth;
-    final current = kind == _Metered.ocr ? getOcrScansThisMonth() : getExportsThisMonth();
+    final current =
+        kind == _Metered.ocr ? getOcrScansThisMonth() : getExportsThisMonth();
     await _prefs!.setInt(key, current + 1);
     debugPrint('📊 [PremiumService] ${kind.name}: ${current + 1} this month');
 
     // Signed in: queue it for the account. A guest has no server counter.
     final owner = _accountId;
     if (owner != null) {
-      final pending = PendingUsage.decode(_prefs!.getString(PendingUsage.prefsKey))
-              ?.forScope(owner, quotaPeriodOf(DateTime.now())) ??
-          PendingUsage(owner: owner, period: quotaPeriodOf(DateTime.now()));
+      final pending =
+          PendingUsage.decode(_prefs!.getString(PendingUsage.prefsKey))
+                  ?.forScope(owner, quotaPeriodOf(DateTime.now())) ??
+              PendingUsage(owner: owner, period: quotaPeriodOf(DateTime.now()));
       await _savePending(kind == _Metered.ocr
           ? pending.copyWith(ocr: pending.ocr + 1)
           : pending.copyWith(exports: pending.exports + 1));
@@ -533,7 +548,8 @@ class PremiumService extends ChangeNotifier {
     var pending = _pendingUsage();
     if (pending == null) {
       // Last month's can never be sent. Another account's waits for it.
-      final stored = PendingUsage.decode(_prefs!.getString(PendingUsage.prefsKey));
+      final stored =
+          PendingUsage.decode(_prefs!.getString(PendingUsage.prefsKey));
       if (stored != null && stored.period != quotaPeriodOf(DateTime.now())) {
         await _prefs!.remove(PendingUsage.prefsKey);
       }
@@ -578,7 +594,8 @@ class PremiumService extends ChangeNotifier {
   /// A timeout may have been counted before the reply was lost. That one is
   /// treated as sent: undercounting a quota is the user-friendly error, and a
   /// retry could count it twice.
-  static Future<int?> _sendOne(Future<Map<String, dynamic>> Function() send) async {
+  static Future<int?> _sendOne(
+      Future<Map<String, dynamic>> Function() send) async {
     try {
       final response = await send();
       return response['current'] as int?;

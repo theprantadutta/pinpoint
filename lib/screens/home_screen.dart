@@ -124,6 +124,9 @@ class _HomeScreenState extends State<HomeScreen>
 
   /// Sync encryption key from cloud to ensure we have the correct key
   Future<void> _syncEncryptionKeyFromCloud() async {
+    // A guest (or anyone signed out) has no account key to fetch: asking only
+    // earned three refused requests on every launch (Dec 2026).
+    if (!await ApiService().hasToken()) return;
     try {
       debugPrint('🔑 [HomeScreen] Syncing encryption key from cloud...');
       final apiService = ApiService();

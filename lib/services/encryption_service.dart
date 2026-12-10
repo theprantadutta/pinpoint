@@ -148,10 +148,17 @@ class SecureEncryptionService {
     try {
       return await syncKeyFromCloud(apiService);
     } catch (e) {
+      lastKeySyncError = e;
       debugPrint('⚠️ [Encryption] Account key not available yet: $e');
       return false;
     }
   }
+
+  /// Why the last attempt to settle this account's key failed (offline, a
+  /// refused session, a server error), or null after a success. Lets
+  /// `sync_failed` report the real cause: until Dec 2026 a phone that was
+  /// simply offline at launch was counted as `encryption_key`.
+  static Object? lastKeySyncError;
 
   /// Bring this account's key in from the server, or register one if the
   /// server confirms it has none. Returns false when that cannot be settled
@@ -166,6 +173,7 @@ class SecureEncryptionService {
       debugPrint('⏭️ [Encryption] Key already synced this session, skipping');
       return true;
     }
+    lastKeySyncError = null;
 
     if (await ZeroKnowledgeService.isZeroKnowledge()) {
       if (isInitialized) _confirm();
@@ -182,6 +190,7 @@ class SecureEncryptionService {
           await _storage.write(key: _keyStorageKey, value: cloudKey);
           _applyKey(enc.Key.fromBase64(cloudKey));
           _confirm();
+          lastKeySyncError = null;
           debugPrint('✅ [Encryption] Using the account key from cloud');
           return true;
         }
@@ -197,6 +206,7 @@ class SecureEncryptionService {
         await apiService.storeEncryptionKey(local);
         _applyKey(enc.Key.fromBase64(local));
         _confirm();
+        lastKeySyncError = null;
         debugPrint('✅ [Encryption] Registered this account\'s first key');
         return true;
       } on EncryptionKeyExistsException {
@@ -207,6 +217,7 @@ class SecureEncryptionService {
         return false;
       } catch (e) {
         debugPrint('❌ [Encryption] Attempt $attempt failed: $e');
+        lastKeySyncError = e;
         if (attempt > maxRetries) return false;
         await Future.delayed(const Duration(milliseconds: 500));
       }

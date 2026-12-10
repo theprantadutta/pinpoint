@@ -46,6 +46,15 @@ String syncFailureReason(Object? error) {
   return _fromText('$error'.toLowerCase());
 }
 
+/// The `reason` when sync stops because the account key could not be
+/// settled: the cause underneath when there is one (no network, a refused
+/// session), `encryption_key` only when nothing more specific is known.
+String keyFailureReason(Object? cause) {
+  if (cause == null) return 'encryption_key';
+  final reason = syncFailureReason(cause);
+  return reason == 'unknown' ? 'encryption_key' : reason;
+}
+
 String _fromApiError(ApiError error) {
   switch (error.type) {
     case ApiErrorType.network:

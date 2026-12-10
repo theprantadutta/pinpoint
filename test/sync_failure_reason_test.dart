@@ -82,6 +82,27 @@ void main() {
     });
   });
 
+  group('reason when the account key could not be settled', () {
+    test('an offline phone at launch is offline, not encryption_key', () {
+      // What getEncryptionKey throws when there is no network.
+      expect(keyFailureReason(Exception('Unable to connect to server.')), 'offline');
+      expect(keyFailureReason(api(ApiErrorType.network)), 'offline');
+    });
+
+    test('a refused session is unauthorized', () {
+      expect(keyFailureReason(api(ApiErrorType.unauthorized, status: 401)), 'unauthorized');
+    });
+
+    test('a slow server is a timeout', () {
+      expect(keyFailureReason(TimeoutException('key')), 'timeout');
+    });
+
+    test('no known cause, or an unclassifiable one, stays encryption_key', () {
+      expect(keyFailureReason(null), 'encryption_key');
+      expect(keyFailureReason(StateError('bad key bytes')), 'encryption_key');
+    });
+  });
+
   group('reason from text (results that carry no error)', () {
     test('the key message is encryption_key, though it mentions the connection',
         () {
